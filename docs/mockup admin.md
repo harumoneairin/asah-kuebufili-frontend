@@ -2,7 +2,7 @@
 
 ## 1. HALAMAN LOGIN
 
-<img src="https://drive.google.com/thumbnail?id=10LToXOW9Z6PTPTI5r2zVlP6GIhmlFFzK&amp;sz=w1600" alt="Halaman Login" width="600">
+<img src="https://drive.google.com/thumbnail?id=1LadFY_csTFCY2AptXtbZUnctDcOgJmzN&amp;sz=w1600" alt="Halaman Login" width="600">
 
 Halaman ini digunakan admin untuk masuk ke sistem dashboard dengan memasukkan username dan kata sandi yang telah terdaftar.
 
@@ -18,7 +18,7 @@ Halaman Dashboard menampilkan ringkasan pesanan berdasarkan statusnya dan menyed
 
 ## 3. DAFTAR PESANAN
 
-<img src="https://drive.google.com/thumbnail?id=16dRaOFSEhI0jTYlFCn23ZvxdrgGWPqLQ&amp;sz=w1600" alt="Daftar Pesanan" width="600">
+<img src="https://drive.google.com/thumbnail?id=1NCz7ACWtIBzi-lSE8g7jrCCn3uqoR_bh&amp;sz=w1600" alt="Daftar Pesanan" width="600">
 
 Halaman Daftar Pesanan menampilkan seluruh pesanan pelanggan beserta kode pesanan, nama pelanggan, tanggal, total pembayaran, dan status pesanan. Admin dapat mencari pesanan, memfilter berdasarkan tanggal atau status, serta membuka detail pesanan melalui tombol Detail.
 
@@ -30,13 +30,13 @@ Halaman Detail Pesanan menampilkan informasi pelanggan, bukti pembayaran, dan ri
 
 ### a. Belum Dibayar
 
-<img src="https://drive.google.com/thumbnail?id=1k6PENe0GjlGhr1dhACsfndPy9Om0GLI9&amp;sz=w1600" alt="Detail Pesanan Belum Dibayar" width="600">
+<img src="https://drive.google.com/thumbnail?id=1hFzu8JofasXbaaVlSkUHJAN0MVwZ49DO&amp;sz=w1600" alt="Detail Pesanan Belum Dibayar" width="600">
 
 Menampilkan pesanan yang belum memiliki bukti pembayaran. Admin dapat mengunggah bukti pembayaran atas nama pembeli atau membatalkan pesanan. Pembeli juga dapat membatalkan pesanannya sendiri selama bukti pembayaran belum diunggah.
 
 ### b. Menunggu Konfirmasi
 
-<img src="https://drive.google.com/thumbnail?id=1CoMfwEFn6-P9PJZ_Z2wa60brps_rYTbK&amp;sz=w1600" alt="Detail Pesanan Menunggu Konfirmasi" width="600">
+<img src="https://drive.google.com/thumbnail?id=1uY7TAehMdAmLqnD-cqBn6cEdwAnBulZC&amp;sz=w1600" alt="Detail Pesanan Menunggu Konfirmasi" width="600">
 
 Menampilkan pesanan yang sudah memiliki bukti pembayaran dan menunggu pemeriksaan admin. Admin dapat melihat bukti pembayaran, mengonfirmasi pembayaran melalui tombol **Konfirmasi Lunas**, atau membatalkan pesanan.
 
@@ -51,23 +51,26 @@ Popup ini memastikan pembayaran telah diperiksa dan sesuai sebelum status pesana
 
 ### c. Lunas
 
-<img src="https://drive.google.com/thumbnail?id=1-h2ceAnyqmmlOeAQKZNZPw3i7JBcDZgh&amp;sz=w1600" alt="Detail Pesanan Lunas" width="600">
+<img src="https://drive.google.com/thumbnail?id=1i2reIbWMr_BQFB2Rg2rmzdQS3dXI2fvu&amp;sz=w1600" alt="Detail Pesanan Lunas" width="600">
 
 Menampilkan pesanan yang pembayarannya telah diperiksa dan dikonfirmasi oleh admin. Admin dapat melanjutkan pesanan ke tahap Diproses.
 
 ### d. Diproses
 
-<img src="https://drive.google.com/thumbnail?id=1d7lvg-cacIzA49EQtduerLtzO0mqHmZ_&amp;sz=w1600" alt="Detail Pesanan Diproses" width="600">
+<img src="https://drive.google.com/thumbnail?id=1TDRFu-KMlxeQUm7fAD65awTLOoR8KJv6&amp;sz=w1600" alt="Detail Pesanan Diproses" width="600">
 
 Menampilkan pesanan yang sedang disiapkan. Admin dapat mengubah status menjadi Selesai setelah pesanan selesai disiapkan dan diserahkan.
 
 ### e. Selesai
 
-<img src="https://drive.google.com/thumbnail?id=1ucTWcsRmuPY4bTlGbfHtN0JZKmH_yW-t&amp;sz=w1600" alt="Detail Pesanan Selesai" width="600">
+<img src="https://drive.google.com/thumbnail?id=1n3-bOiDmxvMVXDD7FiULdMaM_knOrVkE&amp;sz=w1600" alt="Detail Pesanan Selesai" width="600">
 
 Menampilkan pesanan yang telah selesai diproses. Admin hanya dapat melihat detail pesanan tanpa melakukan perubahan status lagi.
 
 ### f. Dibatalkan
+
+<img src="https://drive.google.com/thumbnail?id=1_uSSn074iOyV4z6uX7m7OHlK2QgR3Tog&amp;sz=w1600" alt="Batalkan Pesanan oleh Pelanggan" width="600">
+<img src="https://drive.google.com/thumbnail?id=11AKdJCD38PDTTLpNX92hY7pUZRi39cUB&amp;sz=w1600" alt="Batalkan Pesanan oleh Admin" width="600">
 
 Menampilkan pesanan yang telah dibatalkan oleh pembeli atau admin. Status ini bersifat final dan tidak dapat dikembalikan ke status sebelumnya.
 
@@ -78,18 +81,24 @@ Menampilkan pesanan yang telah dibatalkan oleh pembeli atau admin. Status ini be
 - Pesanan berstatus **Selesai** atau **Dibatalkan** tidak dapat dibatalkan kembali.
 - Jika pesanan yang sudah dibayar dibatalkan, pengembalian dana dilakukan secara manual di luar sistem. Sistem tidak menyediakan fitur refund.
 
-**Popup Pembatalan Pesanan**
+**Popup Pembatalan Pesanan (belum pembayaran)**
 
-<img src="https://drive.google.com/thumbnail?id=1PrOc78DwFNk_C3uOPWngJrQfPklYgrDA&amp;sz=w1600" alt="Popup Batalkan Pesanan tanpa Alasan" width="300">
+<img src="https://drive.google.com/thumbnail?id=1S50arHhDr05_Cc3P_mbVJ4ZEreShU-cU&amp;sz=w1600" alt="Popup Batalkan Pesanan (belum pembayaran)" width="300">
 
-Popup ini meminta konfirmasi pembatalan pesanan serta mengingatkan bahwa pembatalan bersifat final dan refund dilakukan secara manual jika pesanan sudah dibayar.
+Popup ini meminta konfirmasi bahwa pesanan yang dibatalkan tidak dapat dikembalikan ke status sebelumnya.
+
+**Popup Pembatalan Pesanan (sudah pembayaran)**
+
+<img src="https://drive.google.com/thumbnail?id=1PrOc78DwFNk_C3uOPWngJrQfPklYgrDA&amp;sz=w1600" alt="Popup Batalkan Pesanan (sudah pembayaran)" width="300">
+
+Popup ini meminta konfirmasi pembatalan dan mengingatkan bahwa refund dilakukan secara manual di luar sistem.
 
 ---
 
 ## 5. LONCENG NOTIFIKASI
 
-<img src="https://drive.google.com/thumbnail?id=1PMmKWsoFm9fV-hF9D9a-nKwARotHjshd&amp;sz=w1600" alt="Lonceng Notifikasi" width="600">
-<img src="https://drive.google.com/thumbnail?id=1rd264llAd5FiTwl0OWxfgaWE91anzJNk&amp;sz=w1600" alt="Daftar Pesanan dengan Filter Menunggu Konfirmasi" width="600">
+<img src="https://drive.google.com/thumbnail?id=1wiMHGtiT-vIZY4rIHpdjiU_NQyTDMFC1&amp;sz=w1600" alt="Lonceng Notifikasi" width="600">
+<img src="https://drive.google.com/thumbnail?id=1FSRt2lO9oZZzkOd71zhdPAXHEktE_CPQ&amp;sz=w1600" alt="Daftar Pesanan dengan Filter Menunggu Konfirmasi" width="600">
 
 Lonceng Notifikasi menampilkan pesanan berstatus Menunggu Konfirmasi yang belum dibuka admin. Admin dapat membuka detail pesanan dengan menekan salah satu notifikasi atau memilih **Lihat Semua Pesanan** untuk menuju halaman Daftar Pesanan dengan filter Menunggu Konfirmasi. Jumlah notifikasi berkurang setelah admin membuka detail pesanan terkait.
 
