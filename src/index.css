@@ -1,1 +1,173 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'DM Serif Display', serif;
+  --font-fraunces: 'Fraunces Variable', serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: #fffdf7;
+    color: #201d18;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #f8c820;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .social-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(32 29 24 / 15%);
+  border-radius: 999px;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.social-button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.social-button:hover {
+  border-color: #f8c820;
+  background: #f8c820;
+}
+
+.social-instagram:hover {
+  border-color: transparent;
+  background: radial-gradient(
+    circle at 35% 110%,
+    #fdf497 0%,
+    #fdf497 5%,
+    #fd5949 35%,
+    #d6249f 60%,
+    #285aeb 88%
+  );
+}
+
+.social-tiktok:hover {
+  border-color: #000;
+  background: #000;
+}
+
+.social-whatsapp:hover {
+  border-color: #25d366;
+  background: #25d366;
+}
+
+.social-instagram:hover,
+.social-tiktok:hover,
+.social-whatsapp:hover {
+  color: white;
+}
+
+
+  .nav-link {
+    position: relative;
+    padding-block: 0.5rem;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    content: '';
+    background: #f8c820;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 200ms ease;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .eyebrow,
+  .eyebrow-1 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before,
+  .eyebrow-1::before {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2px;
+    content: '';
+    background: #f8c820;
+  }
+
+  .eyebrow::before {
+    position: relative;
+    top: -11px;
+  }
+
+  .button-primary,
+  .button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.4rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: transform 180ms ease, background-color 180ms ease;
+  }
+
+  .button-primary {
+    gap: 0.65rem;
+    background: #f8c820;
+  }
+
+  .button-primary:hover {
+    transform: translateY(-2px);
+    background: #ffd83d;
+  }
+
+  .button-secondary {
+    border: 1px solid rgb(32 29 24 / 18%);
+  }
+
+  .button-secondary:hover {
+    transform: translateY(-2px);
+    background: white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
