@@ -1,1 +1,24 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Palet admin Kue Bu Fili (aksen coklat) */
+  --color-brand-50: #f6efea;
+  --color-brand-100: #ebdcd2;
+  --color-brand-600: #8a4a24;
+  --color-brand-700: #7a401f;
+  --color-brand-800: #5f3117;
+  --color-surface: #fafafa;
+  --color-sidebar: #f1f1f1;
+}
+
+body {
+  @apply bg-surface text-neutral-900 antialiased;
+}
+
+/* Sembunyikan ikon mata/clear bawaan Edge biar ga dobel */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
