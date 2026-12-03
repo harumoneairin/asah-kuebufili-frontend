@@ -93,7 +93,7 @@ Pastikan logika tampilan mengikuti aturan dari kontrak API berikut:
 
 | Route | Halaman | Status |
 |---|---|---|
-| `/admin/login` | Login Admin | Versi dasar (belum sesuai mockup) |
+| `/admin/login` | Login Admin | ✅ Selesai |
 | `/admin` | Dashboard | ✅ Selesai (mock) |
 | `/admin/orders` | Daftar & Detail Pesanan | ✅ Daftar & detail selesai (mock) |
 | `/admin/products`, `/new`, `/:id/edit` | Daftar Produk & Detail Produk | ✅ Selesai (mock) |
