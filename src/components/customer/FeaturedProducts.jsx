@@ -6,7 +6,7 @@ import { useCart } from '../../contexts/CartContext';
 import { formatRupiah, getMinPrice } from '../../utils/format';
 import CartPopup from './CartPopup';
 
-const FEATURED_IDS = ['prod-001', 'prod-002', 'prod-003'];
+const featuredProducts = products.slice(0, 3);
 
 /* Tiap kartu dibuat bervariasi agar terlihat lebih menarik, namun karena masih awal, the products randomly chosen */
 const LAYOUT = [

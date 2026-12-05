@@ -115,12 +115,6 @@ export function getVariant(id) {
         .find((variant) => variant.id === id);
 }
 
-export function getAllVariantIds() {
-    return mockProducts.flatMap((product) =>
-        product.variants.map((variants) => variants.id),
-    );
-}
-
 export function getDefaultVariantId(product) {
     return product?.variants[0]?.id;
 }

@@ -2,15 +2,18 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import roughMockup from '../../assets/rough-mockup.png';
 import trayPhoto from '../../assets/empat.jpg';
-import { mockProducts, getVariant } from '../../data/mockProducts';
-import { STORE, formatRupiah, getCatalogFacts } from '../../utils/format';
+import { STORE, formatRupiah } from '../../utils/format';
 import { GoogleMapsIcon, Scribble } from './icons';
-
-const bolen = mockProducts.find((product) => product.id === 'prod-001');
-const bolenTen = getVariant('var-01');
+import { useProducts } from '../../contexts/ProductContext';
 
 export function HeroSection() {
-    const facts = getCatalogFacts();
+    const { products, isLoading, error} = useProducts();
+    const getCatalogFacts = [products];
+
+    const bolen = products.find((product) => product.name === 'Bolen Pisang');
+    const bolenTen = 
+    bolen?.variants?.find((variant) => variant.pcs_per_box === 10) ??
+    bolen?.variants?.[0]
 
     return (
         <section className="relative mx-auto max-w-[1360px] px-5 pb-20 pt-10 sm:px-8 lg:px-12 lg:pb-28 lg:pt-16">
@@ -48,9 +51,6 @@ export function HeroSection() {
                             <dt className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
                                 Jenis kue
                             </dt>
-                            <dd className="font-display mt-1 whitespace-nowrap text-2xl font-semibold sm:text-3xl">
-                                {facts.productCount}
-                            </dd>
                         </div>
                         <div className="border-l border-ink/15 px-4 py-4">
                             <dt className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">

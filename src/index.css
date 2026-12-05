@@ -168,24 +168,6 @@
     transform-origin: left;
   }
 
-  /* ---------- Label kecil di atas judul ---------- */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
-  .eyebrow::before {
-    width: 1.75rem;
-    height: 2px;
-    content: '';
-    background: var(--color-butter);
-  }
-
   /* ---------- Angka outline editorial ---------- */
   .outline-num {
     color: var(--color-cream);

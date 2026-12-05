@@ -44,7 +44,7 @@ export function AllMenuPage() {
 
                 <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
                     <h1 className="font-display text-5xl font-semibold leading-[0.92] tracking-[-0.045em] sm:text-7xl lg:col-span-8 lg:text-[6.5rem]">
-                        Lihat seluruh menu
+                        Seluruh Menu
                     </h1>
                     <p className="max-w-sm text-ink/60 lg:col-span-4 lg:pb-3">
                         Pilih kue dan roti, tentukan varian rasa dan jumlah kotak, lalu masukkan ke

@@ -76,13 +76,13 @@ export default function CartPopup({
                         className="h-full min-h-[8rem] w-full border-r-[1.5px] border-ink object-cover"
                     />
                     <div className="relative p-5 pr-12">
-                        <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-ink/45">
+                        <p className="cursor-default text-[0.65rem] font-bold uppercase tracking-[0.2em] text-ink/45">
                             Pilih varian & jumlah
                         </p>
-                        <h3 id="cart-popup-title" className="font-display mt-2 text-3xl font-semibold leading-none tracking-[-0.03em]">
+                        <h3 id="cart-popup-title" className="cursor-default font-display mt-2 text-3xl font-semibold leading-none tracking-[-0.03em]">
                             {product.name}
                         </h3>
-                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink/55">
+                        <p className="cursor-default mt-2 line-clamp-2 text-xs leading-relaxed text-ink/55">
                             {product.description}
                         </p>
                         <button
@@ -99,7 +99,7 @@ export default function CartPopup({
                 <div className="space-y-7 overflow-y-auto p-5 sm:p-6">
                     {flavors.length > 1 && (
                         <fieldset>
-                            <legend className="text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
+                            <legend className="cursor-default text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
                                 1 · Rasa
                             </legend>
                             <div className="mt-3 flex flex-wrap gap-2">
@@ -126,7 +126,7 @@ export default function CartPopup({
                     )}
 
                     <fieldset>
-                        <legend className="text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
+                        <legend className="cursor-default text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
                             {flavors.length > 1 ? '2 · Isi per kotak' : `${variant.flavor} · Isi per kotak`}
                         </legend>
                         <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -159,10 +159,10 @@ export default function CartPopup({
 
                     <div className="flex items-center justify-between gap-4">
                         <div>
-                            <span className="block text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
+                            <span className="cursor-default block text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
                                 Jumlah kotak
                             </span>
-                            <span className="mt-1 block text-sm text-ink/60">
+                            <span className="cursor-default mt-1 block text-sm text-ink/60">
                                 <strong>{totalPcs}</strong> pcs total
                             </span>
                         </div>
@@ -194,14 +194,14 @@ export default function CartPopup({
 
                 <div className="flex items-center gap-4 border-t-[1.5px] border-ink bg-white p-4 sm:px-6">
                     <div className="min-w-0 flex-1">
-                        <span className="block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
+                        <span className="cursor-default block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
                             Subtotal
                         </span>
                         <span className="font-display block text-2xl font-semibold tabular-nums leading-tight">
                             {formatRupiah(totalPrice)}
                         </span>
-                        <span className="block text-[11px] text-ink/45">
-                            {boxes} box × {formatRupiah(pricePerBox)}
+                        <span className="cursor-default block text-[11px] text-ink/45">
+                            <strong>{boxes} box × {formatRupiah(pricePerBox)}</strong>
                         </span>
                     </div>
                     <button type="button" onClick={onClose} className="btn-ghost hidden sm:inline-flex">

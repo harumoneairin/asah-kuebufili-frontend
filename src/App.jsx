@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { CartProvider } from './contexts/CartContext';
+import { ProductProvider } from './contexts/ProductContext';
 import {
     Header,
     HeroSection,
@@ -10,6 +11,7 @@ import {
     Footer,
 } from './components/customer';
 import { AllMenuPage } from './pages/AllMenuPage';
+import { CheckoutPage } from './pages/CheckoutPage';
 
 // Untuk scroll ke paling atas tiap kali berpindah pages/routes
 function ScrollToTop() {
@@ -36,21 +38,24 @@ function HomePage() {
 function App() {
     return (
         <BrowserRouter>
-            <CartProvider>
-                <ScrollToTop />
-                <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
-                    <Header />
+            <ProductProvider>
+                <CartProvider>
+                    <ScrollToTop />
+                    <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
+                        <Header />
 
-                    <main className="flex-1">
-                        <Routes>
-                            <Route path="/" element={<HomePage />} />
-                            <Route path="/menu" element={<AllMenuPage />} />
-                        </Routes>
-                    </main>
+                        <main className="flex-1">
+                            <Routes>
+                                <Route path="/" element={<HomePage />} />
+                                <Route path="/menu" element={<AllMenuPage />} />
+                                <Route path="/checkout" element={<CheckoutPage />} />
+                            </Routes>
+                        </main>
 
-                    <Footer />
-                </div>
-            </CartProvider>
+                        <Footer />
+                    </div>
+                </CartProvider>
+            </ProductProvider>
         </BrowserRouter>
     );
 }

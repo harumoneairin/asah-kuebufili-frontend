@@ -38,7 +38,7 @@ export default function ListCartPopup({
                 <div className="receipt-edge bg-white text-ink">
                     <div className="flex items-start justify-between px-5 pb-4 pt-5">
                         <div>
-                            <p className="font-display-wonky text-2xl font-semibold leading-none">Nota keranjang</p>
+                            <p className="font-display-wonky text-2xl font-semibold leading-none">Nota Keranjang</p>
                             <p className="mt-1.5 text-xs text-ink/50">
                                 {totalBoxCount > 0 ? `${totalBoxCount} kotak dipilih` : 'Belum ada pesanan'}
                             </p>
@@ -58,8 +58,8 @@ export default function ListCartPopup({
                     <div className="max-h-[min(20rem,50vh)] overflow-y-auto px-5">
                         {cart.length === 0 ? (
                             <div className="py-10 text-center">
-                                <p className="font-display text-xl font-medium text-ink/70">Masih kosong.</p>
-                                <p className="mt-1.5 text-xs text-ink/45">Pilih menu dulu yukk!</p>
+                                <p className="font-display text-xl font-medium text-ink/70">Kosong nih.</p>
+                                <p className="mt-1.5 text-xs text-ink/45">Pilih menu dulu yukkk!</p>
                                 <Link
                                     to="/menu"
                                     onClick={onClose}

@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ShoppingBag, Menu, Search, X, ArrowUpRight } from 'lucide-react';
 import logoUrl from '../../assets/kue-bu-fili-logo.png';
 import { useCart } from '../../contexts/CartContext';
-import { STORE, formatRupiah } from '../../utils/format';
+import { STORE } from '../../utils/format';
 import ListCartPopup from './ListCartPopup';
 import SearchHeader from './SearchHeader';
 
@@ -14,7 +14,8 @@ const NAV_ITEMS = [
 ];
 
 export function Header() {
-    const { cart, totalBoxCount, totalPrice } = useCart();
+    const { totalBoxCount } = useCart();
+    const navigate = useNavigate();
     const [isCartOpen, setIsCartOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [isNavOpen, setIsNavOpen] = useState(false);
@@ -115,12 +116,7 @@ export function Header() {
                         <ListCartPopup
                             isOpen={isCartOpen}
                             onClose={() => setIsCartOpen(false)}
-                            onCheckout={() => {
-                                console.log('Data checkout:', { cart, totalPrice });
-                                alert(
-                                    `Dummy Checkout: ${totalBoxCount} box (${formatRupiah(totalPrice)})`,
-                                );
-                            }}
+                            onCheckout={() => navigate('/checkout')}
                         />
                     </span>
 
