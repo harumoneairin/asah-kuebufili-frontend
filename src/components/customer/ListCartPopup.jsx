@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Minus, Trash2, X } from 'lucide-react';
+import { Plus, Minus, Trash2, X, UtensilsCrossed } from 'lucide-react';
 import { useCart } from '../../contexts/CartContext';
 import { formatRupiah } from '../../utils/format';
 
@@ -9,7 +9,15 @@ export default function ListCartPopup({
     onClose = () => {},
     onCheckout = () => {},
 }) {
-    const { cart, totalBoxCount, totalPrice, updateBoxCount, removeFromCart, clearCart } = useCart();
+    const {
+        cart,
+        totalBoxCount,
+        totalPcsCount,
+        totalPrice,
+        updateBoxCount,
+        removeFromCart,
+        clearCart,
+    } = useCart();
 
     useEffect(() => {
         if (!isOpen) return;
@@ -26,10 +34,8 @@ export default function ListCartPopup({
 
     return (
         <>
-            {/* Backdrop transparan untuk menutup saat klik di luar */}
             <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
 
-            {/* Nota keranjang — tepi bawah bergerigi seperti struk */}
             <div
                 className="animate-rise fixed left-4 right-4 top-[88px] z-50 drop-shadow-[0_22px_30px_rgb(32_29_24/0.22)] sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-[23rem]"
                 role="dialog"
@@ -38,9 +44,13 @@ export default function ListCartPopup({
                 <div className="receipt-edge bg-white text-ink">
                     <div className="flex items-start justify-between px-5 pb-4 pt-5">
                         <div>
-                            <p className="font-display-wonky text-2xl font-semibold leading-none">Nota Keranjang</p>
+                            <p className="font-display-wonky text-2xl font-semibold leading-none">
+                                Nota Keranjang
+                            </p>
                             <p className="mt-1.5 text-xs text-ink/50">
-                                {totalBoxCount > 0 ? `${totalBoxCount} kotak dipilih` : 'Belum ada pesanan'}
+                                {totalBoxCount > 0
+                                    ? `${totalBoxCount} kotak (${totalPcsCount} pcs) dipilih`
+                                    : 'Belum ada pesanan'}
                             </p>
                         </div>
                         <button
@@ -58,8 +68,10 @@ export default function ListCartPopup({
                     <div className="max-h-[min(20rem,50vh)] overflow-y-auto px-5">
                         {cart.length === 0 ? (
                             <div className="py-10 text-center">
-                                <p className="font-display text-xl font-medium text-ink/70">Kosong nih.</p>
-                                <p className="mt-1.5 text-xs text-ink/45">Pilih menu dulu yukkk!</p>
+                                <p className="font-display text-xl font-medium text-ink/70">
+                                    Kosong nih.
+                                </p>
+                                <p className="mt-1.5 text-xs text-ink/45">Pilih menu dulu yuk!</p>
                                 <Link
                                     to="/menu"
                                     onClick={onClose}
@@ -71,19 +83,35 @@ export default function ListCartPopup({
                         ) : (
                             <ul className="divide-y divide-dashed divide-ink/15">
                                 {cart.map((item) => (
-                                    <li key={`${item.product_id}-${item.variant_id}`} className="flex gap-3 py-4">
-                                        <img
-                                            src={item.image_url}
-                                            alt={item.product_name}
-                                            className="h-14 w-14 shrink-0 rounded-[4px] bg-sand object-cover"
-                                        />
+                                    <li
+                                        key={`${item.product_id}-${item.variant_id}`}
+                                        className="flex gap-3 py-4"
+                                    >
+                                        {item.image_url ? (
+                                            <img
+                                                src={item.image_url}
+                                                alt={item.product_name}
+                                                className="h-14 w-14 shrink-0 rounded-[4px] bg-sand object-cover"
+                                            />
+                                        ) : (
+                                            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[4px] bg-sand text-ink/35">
+                                                <UtensilsCrossed className="h-5 w-5" />
+                                            </span>
+                                        )}
 
                                         <div className="min-w-0 flex-1">
                                             <div className="flex items-start justify-between gap-2">
-                                                <h4 className="truncate text-sm font-bold">{item.product_name}</h4>
+                                                <h4 className="truncate text-sm font-bold">
+                                                    {item.product_name}
+                                                </h4>
                                                 <button
                                                     type="button"
-                                                    onClick={() => removeFromCart(item.product_id, item.variant_id)}
+                                                    onClick={() =>
+                                                        removeFromCart(
+                                                            item.product_id,
+                                                            item.variant_id,
+                                                        )
+                                                    }
                                                     className="cursor-pointer text-ink/35 transition hover:text-red-700"
                                                     aria-label={`Hapus ${item.product_name}`}
                                                 >
@@ -99,7 +127,11 @@ export default function ListCartPopup({
                                                     <button
                                                         type="button"
                                                         onClick={() =>
-                                                            updateBoxCount(item.product_id, item.variant_id, item.box_count - 1)
+                                                            updateBoxCount(
+                                                                item.product_id,
+                                                                item.variant_id,
+                                                                item.box_count - 1,
+                                                            )
                                                         }
                                                         className="grid h-7 w-7 cursor-pointer place-items-center text-ink/60 hover:text-ink"
                                                         aria-label="Kurangi jumlah box"
@@ -112,7 +144,11 @@ export default function ListCartPopup({
                                                     <button
                                                         type="button"
                                                         onClick={() =>
-                                                            updateBoxCount(item.product_id, item.variant_id, item.box_count + 1)
+                                                            updateBoxCount(
+                                                                item.product_id,
+                                                                item.variant_id,
+                                                                item.box_count + 1,
+                                                            )
                                                         }
                                                         className="grid h-7 w-7 cursor-pointer place-items-center text-ink/60 hover:text-ink"
                                                         aria-label="Tambah jumlah box"
@@ -136,7 +172,9 @@ export default function ListCartPopup({
                         <div className="px-5 pb-6">
                             <div className="border-t-2 border-dashed border-ink/20 pt-4">
                                 <div className="flex items-baseline gap-2">
-                                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-ink/55">Total</span>
+                                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
+                                        Total
+                                    </span>
                                     <span className="leader" />
                                     <span className="font-display text-2xl font-semibold tabular-nums">
                                         {formatRupiah(totalPrice)}

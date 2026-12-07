@@ -1,9 +1,14 @@
-import { mockProducts } from '../../data/mockProducts';
+import { useProducts } from '../../contexts/ProductContext';
 import { BakeStar } from './icons';
 
+const FALLBACK_NAMES = ['Bolen Pisang', 'Roti Boy', 'Roti Coklat', 'Donat', 'Cake Bolu'];
+
 export function ProductTicker() {
-    const names = mockProducts.map((product) => product.name);
-    // Diduplikasi supaya animasi berjalan tanpa jeda
+    const { products } = useProducts();
+    const names =
+        products.length > 0 ? products.map((product) => product.name) : FALLBACK_NAMES;
+
+    // Diduplikasi supaya animasi marquee berjalan mulus tanpa jeda
     const loop = [...names, ...names, ...names, ...names];
 
     return (

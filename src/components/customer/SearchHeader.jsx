@@ -1,71 +1,21 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, X, UtensilsCrossed, MapPin, ArrowUpRight, ArrowRight } from 'lucide-react';
+import {
+    Search,
+    X,
+    UtensilsCrossed,
+    Receipt,
+    MapPin,
+    ArrowUpRight,
+    ArrowRight,
+} from 'lucide-react';
 import { FaWhatsapp, FaTiktok } from 'react-icons/fa';
 import { FiInstagram } from 'react-icons/fi';
+import { useProducts } from '../../contexts/ProductContext';
+import { useStore } from '../../contexts/StoreContext';
+import { STORE, formatRupiah, getMinPrice } from '../../utils/format';
 
-const SEARCH_ITEMS = [
-    {
-        id: 'all-menu',
-        title: 'Lihat seluruh menu',
-        subtitle: 'Tampilkan katalog lengkap kue & roti Kue Bu Fili',
-        type: 'internal',
-        to: '/menu',
-        icon: UtensilsCrossed,
-        keywords: [
-            'product',
-            'produk',
-            'menu',
-            'semua menu',
-            'lihat seluruh menu',
-            'katalog',
-            'kue',
-            'roti',
-            'bolen',
-            'donat',
-            'bolu',
-            'cake',
-        ],
-    },
-    {
-        id: 'google-maps',
-        title: 'Cek Lokasi di Google Maps',
-        subtitle: 'Lihat titik lokasi toko Kue Bu Fili di Maps',
-        type: 'external',
-        href: 'https://maps.app.goo.gl/jJq61Y9PhBJYCiw7A',
-        icon: MapPin,
-        keywords: ['lokasi', 'tempat', 'maps', 'google maps', 'map', 'alamat', 'toko', 'kunjungi'],
-    },
-    {
-        id: 'whatsapp',
-        title: 'WhatsApp Kue Bu Fili',
-        subtitle: 'wa.me/6281334072916',
-        type: 'external',
-        href: 'https://wa.me/6281334072916',
-        icon: FaWhatsapp,
-        keywords: ['sosial media', 'social media', 'sosmed', 'whatsapp', 'wa', 'kontak', 'hubungi'],
-    },
-    {
-        id: 'instagram',
-        title: 'Instagram @kuebufili',
-        subtitle: 'instagram.com/kuebufili',
-        type: 'external',
-        href: 'https://www.instagram.com/kuebufili/',
-        icon: FiInstagram,
-        keywords: ['sosial media', 'social media', 'sosmed', 'instagram', 'ig'],
-    },
-    {
-        id: 'tiktok',
-        title: 'TikTok @kue_bufili',
-        subtitle: 'tiktok.com/@kue_bufili',
-        type: 'external',
-        href: 'https://www.tiktok.com/@kue_bufili',
-        icon: FaTiktok,
-        keywords: ['sosial media', 'social media', 'sosmed', 'tiktok', 'tt'],
-    },
-];
-
-const QUICK_SUGGESTIONS = ['menu', 'lokasi', 'sosial media', 'whatsapp', 'instagram', 'tiktok'];
+const QUICK_SUGGESTIONS = ['bolen', 'menu', 'cek pesanan', 'lokasi', 'whatsapp'];
 
 function ResultRow({ item }) {
     const IconComponent = item.icon;
@@ -89,6 +39,93 @@ export default function SearchHeader({ isOpen = false, onClose = () => {} }) {
     const [query, setQuery] = useState('');
     const inputRef = useRef(null);
     const navigate = useNavigate();
+    const { products } = useProducts();
+    const { whatsappUrl, whatsappLabel } = useStore();
+
+    const searchItems = useMemo(() => {
+        const productRows = products.map((product) => {
+            const flavorKeywords = (product.variants ?? []).map((v) =>
+                String(v.flavor || '').toLowerCase(),
+            );
+            return {
+                id: `product-${product.id}`,
+                title: product.name,
+                subtitle: `Mulai ${formatRupiah(getMinPrice(product))} · Lihat di menu`,
+                type: 'internal',
+                to: `/menu?search=${encodeURIComponent(product.name)}`,
+                icon: UtensilsCrossed,
+                keywords: [product.name.toLowerCase(), ...flavorKeywords],
+            };
+        });
+
+        const staticRows = [
+            {
+                id: 'all-menu',
+                title: 'Lihat seluruh menu',
+                subtitle: 'Tampilkan katalog lengkap kue & roti Kue Bu Fili',
+                type: 'internal',
+                to: '/menu',
+                icon: UtensilsCrossed,
+                keywords: ['product', 'produk', 'menu', 'semua menu', 'katalog', 'kue', 'roti'],
+            },
+            {
+                id: 'order-status',
+                title: 'Cek Status & Nota Pesanan',
+                subtitle: 'Cari kode pesanan (KBF-YYMMDD-XXXX) atau unggah bukti bayar',
+                type: 'internal',
+                to: '/orders',
+                icon: Receipt,
+                keywords: [
+                    'pesanan',
+                    'cek pesanan',
+                    'status',
+                    'nota',
+                    'bayar',
+                    'bukti',
+                    'kbf',
+                    'order',
+                ],
+            },
+            {
+                id: 'google-maps',
+                title: 'Cek Lokasi di Google Maps',
+                subtitle: 'Lihat titik lokasi toko Kue Bu Fili di Maps',
+                type: 'external',
+                href: STORE.mapsUrl,
+                icon: MapPin,
+                keywords: ['lokasi', 'tempat', 'maps', 'google maps', 'map', 'alamat', 'toko'],
+            },
+            {
+                id: 'whatsapp',
+                title: 'WhatsApp Kue Bu Fili',
+                subtitle: whatsappLabel,
+                type: 'external',
+                href: whatsappUrl,
+                icon: FaWhatsapp,
+                keywords: ['sosial media', 'sosmed', 'whatsapp', 'wa', 'kontak', 'hubungi'],
+            },
+            {
+                id: 'instagram',
+                title: 'Instagram @kuebufili',
+                subtitle: 'instagram.com/kuebufili',
+                type: 'external',
+                href: STORE.instagramUrl,
+                icon: FiInstagram,
+                keywords: ['sosial media', 'sosmed', 'instagram', 'ig'],
+            },
+            {
+                id: 'tiktok',
+                title: 'TikTok @kue_bufili',
+                subtitle: 'tiktok.com/@kue_bufili',
+                type: 'external',
+                href: STORE.tiktokUrl,
+                icon: FaTiktok,
+                keywords: ['sosial media', 'sosmed', 'tiktok', 'tt'],
+            },
+        ];
+
+        return [...productRows, ...staticRows];
+    }, [products, whatsappUrl, whatsappLabel]);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -125,7 +162,7 @@ export default function SearchHeader({ isOpen = false, onClose = () => {} }) {
         });
     };
 
-    const filteredItems = normalizedQuery ? SEARCH_ITEMS.filter(matchesItem) : [];
+    const filteredItems = normalizedQuery ? searchItems.filter(matchesItem) : [];
 
     const handleClose = () => {
         setQuery('');
@@ -138,7 +175,7 @@ export default function SearchHeader({ isOpen = false, onClose = () => {} }) {
     };
 
     const handleKeyDownInput = (e) => {
-        if (e.key === 'Enter' && filteredItems.length === 1) {
+        if (e.key === 'Enter' && filteredItems.length >= 1) {
             const target = filteredItems[0];
             if (target.type === 'internal') {
                 handleSelectInternal(target.to);
@@ -169,7 +206,7 @@ export default function SearchHeader({ isOpen = false, onClose = () => {} }) {
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         onKeyDown={handleKeyDownInput}
-                        placeholder="Cari menu, lokasi, atau sosial media…"
+                        placeholder="Cari kue, cek pesanan, lokasi…"
                         className="w-full bg-transparent text-[0.95rem] font-medium placeholder:text-ink/40 focus:outline-none focus-visible:outline-none"
                         aria-label="Kata kunci pencarian"
                     />
@@ -218,7 +255,7 @@ export default function SearchHeader({ isOpen = false, onClose = () => {} }) {
                                 Tidak ada hasil untuk &ldquo;{query}&rdquo;
                             </p>
                             <p className="mt-1.5 text-xs text-ink/50">
-                                Coba ketik: produk, menu, lokasi, maps, atau sosial media.
+                                Coba ketik nama kue, pesanan, lokasi, atau sosial media.
                             </p>
                         </div>
                     ) : (

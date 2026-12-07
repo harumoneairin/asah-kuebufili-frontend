@@ -7,5 +7,5 @@ import api from './api';
 export async function getProducts(search = '') {
     const params = search.trim() ? { search: search.trim() } : {};
     const response = await api.get('/products', { params });
-    return response.data.data;
+    return response.data?.data ?? [];
 }

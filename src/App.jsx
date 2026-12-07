@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { CartProvider } from './contexts/CartContext';
+import { StoreProvider } from './contexts/StoreContext';
 import { ProductProvider } from './contexts/ProductContext';
+import { CartProvider } from './contexts/CartContext';
 import {
     Header,
     HeroSection,
@@ -12,8 +13,8 @@ import {
 } from './components/customer';
 import { AllMenuPage } from './pages/AllMenuPage';
 import { CheckoutPage } from './pages/CheckoutPage';
+import { OrderStatusPage } from './pages/OrderStatusPage';
 
-// Untuk scroll ke paling atas tiap kali berpindah pages/routes
 function ScrollToTop() {
     const { pathname } = useLocation();
 
@@ -35,27 +36,36 @@ function HomePage() {
     );
 }
 
+/**
+ * Routing khusus sisi Pembeli (Customer-Facing).
+ * Catatan integrasi tim: Rute /admin/* sengaja tidak dibuat di sini karena menjadi
+ * tanggung jawab anggota tim yang mengerjakan halaman Admin.
+ */
 function App() {
     return (
         <BrowserRouter>
-            <ProductProvider>
-                <CartProvider>
-                    <ScrollToTop />
-                    <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
-                        <Header />
+            <StoreProvider>
+                <ProductProvider>
+                    <CartProvider>
+                        <ScrollToTop />
+                        <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
+                            <Header />
 
-                        <main className="flex-1">
-                            <Routes>
-                                <Route path="/" element={<HomePage />} />
-                                <Route path="/menu" element={<AllMenuPage />} />
-                                <Route path="/checkout" element={<CheckoutPage />} />
-                            </Routes>
-                        </main>
+                            <main className="flex-1">
+                                <Routes>
+                                    <Route path="/" element={<HomePage />} />
+                                    <Route path="/menu" element={<AllMenuPage />} />
+                                    <Route path="/checkout" element={<CheckoutPage />} />
+                                    <Route path="/orders" element={<OrderStatusPage />} />
+                                    <Route path="/orders/:orderCode" element={<OrderStatusPage />} />
+                                </Routes>
+                            </main>
 
-                        <Footer />
-                    </div>
-                </CartProvider>
-            </ProductProvider>
+                            <Footer />
+                        </div>
+                    </CartProvider>
+                </ProductProvider>
+            </StoreProvider>
         </BrowserRouter>
     );
 }

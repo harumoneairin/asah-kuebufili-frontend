@@ -1,4 +1,4 @@
-// Konstanta statis toko
+// Konstanta statis toko yang tidak disimpan di tabel store_settings backend
 // (Maps, IG, TikTok, alamat fisik, serta fallback nomor WA jika API belum merespons)
 export const STORE = {
     mapsUrl: 'https://maps.app.goo.gl/jJq61Y9PhBJYCiw7A',
@@ -40,12 +40,12 @@ export const ORDER_STATUS_META = {
     DIPROSES: {
         label: 'Sedang Diproses',
         badgeClass: 'bg-amber-100 text-amber-950 border-amber-900',
-        description: 'Kue pesananmu sedang disiapkan Bu Fili.',
+        description: 'Kue pesananmu sedang disiapkan oleh tim Kue Bu Fili.',
     },
     SELESAI: {
         label: 'Selesai',
         badgeClass: 'bg-emerald-200 text-emerald-950 border-emerald-950',
-        description: 'Pesanan sudah selesai. Terima kasih telah memesan di toko kami!',
+        description: 'Pesanan sudah selesai. Terima kasih telah memesan di Kue Bu Fili!',
     },
     DIBATALKAN: {
         label: 'Dibatalkan',
@@ -65,7 +65,7 @@ export function getMinPrice(product) {
 }
 
 /**
- * Angka-angka ringkas katalog yang dihitung langsung dari data produk API.
+ * Angka-angka ringkas katalog yang dihitung langsung dari data produk API (bukan mock).
  * Mengembalikan null bila produk belum termuat atau belum memiliki varian.
  */
 export function getCatalogFacts(products = []) {

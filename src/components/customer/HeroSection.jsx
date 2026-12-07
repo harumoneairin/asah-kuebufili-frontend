@@ -2,25 +2,45 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import roughMockup from '../../assets/rough-mockup.png';
 import trayPhoto from '../../assets/empat.jpg';
-import { STORE, formatRupiah } from '../../utils/format';
+import { STORE, formatRupiah, getCatalogFacts } from '../../utils/format';
 import { GoogleMapsIcon, Scribble } from './icons';
 import { useProducts } from '../../contexts/ProductContext';
+import { useStore } from '../../contexts/StoreContext';
 
 export function HeroSection() {
-    const { products, isLoading, error} = useProducts();
-    const getCatalogFacts = [products];
+    const { products, isLoading } = useProducts();
+    const { isStoreOpen } = useStore();
+    const facts = getCatalogFacts(products);
 
-    const bolen = products.find((product) => product.name === 'Bolen Pisang');
-    const bolenTen = 
-    bolen?.variants?.find((variant) => variant.pcs_per_box === 10) ??
-    bolen?.variants?.[0]
+    // Cari produk Bolen secara fleksibel (di kontrak API bisa tertulis 'Bolen' atau 'Bolen Pisang'),
+    // lalu fallback ke produk pertama jika nama di Supabase berbeda.
+    const bolen =
+        products.find((product) => product.name?.toLowerCase().includes('bolen')) ??
+        products[0];
+
+    const bolenTen =
+        bolen?.variants?.find((variant) => variant.pcs_per_box === 10) ??
+        bolen?.variants?.[0];
+
+    const pcsRangeText = facts
+        ? facts.minPcs === facts.maxPcs
+            ? `${facts.minPcs}`
+            : `${facts.minPcs}–${facts.maxPcs}`
+        : null;
 
     return (
         <section className="relative mx-auto max-w-[1360px] px-5 pb-20 pt-10 sm:px-8 lg:px-12 lg:pb-28 lg:pt-16">
             <div className="grid items-center gap-y-16 lg:grid-cols-12 lg:gap-x-8">
                 {/* ---------- Teks ---------- */}
                 <div className="relative z-10 lg:col-span-7 lg:pr-6">
-                    <h1 className="font-display mt-8 text-[clamp(3.6rem,9.2vw,8.4rem)] font-semibold leading-[0.86] tracking-[-0.045em]">
+                    {!isStoreOpen && (
+                        <div className="mb-4 inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-sand px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em]">
+                            <span className="h-2 w-2 rounded-full bg-red-700" aria-hidden="true" />
+                            Toko sedang tutup sementara
+                        </div>
+                    )}
+
+                    <h1 className="font-display mt-6 text-[clamp(3.6rem,9.2vw,8.4rem)] font-semibold leading-[0.86] tracking-[-0.045em]">
                         <span className="block">Toko Kue</span>
                         <span className="relative mt-1 inline-block pl-[0.01em]">
                             <span className="font-display-wonky font-medium">Bu Fili.</span>
@@ -45,20 +65,31 @@ export function HeroSection() {
                         </a>
                     </div>
 
-                    {/* Fakta kecil — dihitung dari data menu, bukan angka karangan */}
+                    {/* Fakta kecil — dihitung langsung dari data produk Supabase */}
                     <dl className="mt-14 grid max-w-[34rem] grid-cols-3 border-y border-ink/15 text-sm">
                         <div className="py-4 pr-4">
                             <dt className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
                                 Jenis kue
                             </dt>
+                            <dd className="font-display mt-1 whitespace-nowrap text-2xl font-semibold sm:text-3xl">
+                                {!isLoading && facts ? facts.productCount : '—'}
+                            </dd>
                         </div>
                         <div className="border-l border-ink/15 px-4 py-4">
                             <dt className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
                                 Isi per kotak
                             </dt>
                             <dd className="font-display mt-1 whitespace-nowrap text-2xl font-semibold sm:text-3xl">
-                                {facts.minPcs}–{facts.maxPcs}
-                                <span className="ml-1 font-sans text-sm font-semibold text-ink/50">pcs</span>
+                                {!isLoading && pcsRangeText ? (
+                                    <>
+                                        {pcsRangeText}
+                                        <span className="ml-1 font-sans text-sm font-semibold text-ink/50">
+                                            pcs
+                                        </span>
+                                    </>
+                                ) : (
+                                    '—'
+                                )}
                             </dd>
                         </div>
                         <div className="border-l border-ink/15 py-4 pl-4">
@@ -66,8 +97,16 @@ export function HeroSection() {
                                 Mulai dari
                             </dt>
                             <dd className="font-display mt-1 whitespace-nowrap text-2xl font-semibold sm:text-3xl">
-                                {Math.round(facts.minPrice / 1000)}
-                                <span className="font-sans text-sm font-semibold text-ink/50">rb</span>
+                                {!isLoading && facts ? (
+                                    <>
+                                        {Math.round(facts.minPrice / 1000)}
+                                        <span className="font-sans text-sm font-semibold text-ink/50">
+                                            rb
+                                        </span>
+                                    </>
+                                ) : (
+                                    '—'
+                                )}
                             </dd>
                         </div>
                     </dl>
@@ -75,7 +114,6 @@ export function HeroSection() {
 
                 {/* ---------- Kolase foto ---------- */}
                 <div className="relative mx-auto w-full max-w-[520px] lg:col-span-5 lg:max-w-none">
-                    {/* Lapisan kertas di belakang */}
                     <div
                         className="absolute inset-0 translate-x-4 translate-y-5 rounded-t-full rounded-b-[10px] bg-sand"
                         aria-hidden="true"
@@ -90,7 +128,6 @@ export function HeroSection() {
                         />
                     </div>
 
-                    {/* Foto cetak kecil, sedikit miring */}
                     <figure className="absolute -bottom-10 -left-4 w-[42%] -rotate-[7deg] bg-white p-2 pb-7 shadow-[0_18px_40px_-18px_rgb(32_29_24/0.55)] sm:-left-10">
                         <img
                             src={trayPhoto}
@@ -99,7 +136,6 @@ export function HeroSection() {
                         />
                     </figure>
 
-                    {/* Tag harga */}
                     {bolen && bolenTen && (
                         <Link
                             to="/menu"

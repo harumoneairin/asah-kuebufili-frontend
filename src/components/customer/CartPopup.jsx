@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Minus, X } from 'lucide-react';
-import { getVariant, getDefaultVariantId } from '../../data/mockProducts';
+import { Plus, Minus, X, UtensilsCrossed } from 'lucide-react';
 import { formatRupiah } from '../../utils/format';
 
 export default function CartPopup({
@@ -10,7 +9,7 @@ export default function CartPopup({
     onConfirm = () => {},
     defaultBoxes = 1,
 }) {
-    const [variantId, setVariantId] = useState(() => getDefaultVariantId(product));
+    const [variantId, setVariantId] = useState(() => product?.variants?.[0]?.id ?? null);
     const [boxes, setBoxes] = useState(defaultBoxes);
 
     useEffect(() => {
@@ -19,7 +18,7 @@ export default function CartPopup({
         const handleKeyDown = (e) => {
             if (e.key === 'Escape') onClose();
         };
-        // scroll-lock jika buka add product to cart, tombol keyboard escape to close the popup
+
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
 
@@ -33,9 +32,10 @@ export default function CartPopup({
     if (!isOpen || !product) return null;
 
     const variants = product.variants ?? [];
-    const variant = getVariant(variantId) || variants[0] || {};
+    // Ambil varian langsung dari product.variants agar kompatibel penuh dengan UUID Supabase
+    const variant = variants.find((v) => v.id === variantId) || variants[0] || {};
 
-    // pilih rasa dulu lalu tampilkan ukuran yang cocok rasa itu.
+    // Pilih rasa dulu, lalu tampilkan pilihan isi kotak (pcs_per_box) yang tersedia untuk rasa tersebut
     const flavors = [...new Set(variants.map((v) => v.flavor))];
     const sizesForFlavor = variants.filter((v) => v.flavor === variant.flavor);
 
@@ -44,14 +44,16 @@ export default function CartPopup({
     const totalPcs = boxes * pcsPerBox;
     const totalPrice = boxes * pricePerBox;
 
-    // saat ganti rasa, pcs per box tetap dipertahankan, kalau pcs per box tidak tersedia maka kembali ke ukuran pertama rasa baru.
+    // Saat ganti rasa, pertahankan pcs_per_box bila kombinasi tersebut tersedia
     const selectFlavor = (flavor) => {
         const options = variants.filter((v) => v.flavor === flavor);
+        if (options.length === 0) return;
         const samePcs = options.find((v) => v.pcs_per_box === variant.pcs_per_box);
         setVariantId((samePcs || options[0]).id);
     };
 
     const handleConfirm = () => {
+        if (!variant.id) return;
         onConfirm(product, variant, boxes);
         onClose();
     };
@@ -70,21 +72,32 @@ export default function CartPopup({
             >
                 {/* Kepala: foto + judul */}
                 <div className="grid grid-cols-[7.5rem_1fr] border-b-[1.5px] border-ink sm:grid-cols-[9rem_1fr]">
-                    <img
-                        src={product.image_url}
-                        alt=""
-                        className="h-full min-h-[8rem] w-full border-r-[1.5px] border-ink object-cover"
-                    />
+                    {product.image_url ? (
+                        <img
+                            src={product.image_url}
+                            alt=""
+                            className="h-full min-h-[8rem] w-full border-r-[1.5px] border-ink bg-sand object-cover"
+                        />
+                    ) : (
+                        <span className="grid h-full min-h-[8rem] w-full place-items-center border-r-[1.5px] border-ink bg-sand text-ink/30">
+                            <UtensilsCrossed className="h-8 w-8" />
+                        </span>
+                    )}
                     <div className="relative p-5 pr-12">
                         <p className="cursor-default text-[0.65rem] font-bold uppercase tracking-[0.2em] text-ink/45">
                             Pilih varian & jumlah
                         </p>
-                        <h3 id="cart-popup-title" className="cursor-default font-display mt-2 text-3xl font-semibold leading-none tracking-[-0.03em]">
+                        <h3
+                            id="cart-popup-title"
+                            className="font-display mt-2 cursor-default text-3xl font-semibold leading-none tracking-[-0.03em]"
+                        >
                             {product.name}
                         </h3>
-                        <p className="cursor-default mt-2 line-clamp-2 text-xs leading-relaxed text-ink/55">
-                            {product.description}
-                        </p>
+                        {product.description && (
+                            <p className="mt-2 line-clamp-2 cursor-default text-xs leading-relaxed text-ink/55">
+                                {product.description}
+                            </p>
+                        )}
                         <button
                             type="button"
                             onClick={onClose}
@@ -127,7 +140,9 @@ export default function CartPopup({
 
                     <fieldset>
                         <legend className="cursor-default text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
-                            {flavors.length > 1 ? '2 · Isi per kotak' : `${variant.flavor} · Isi per kotak`}
+                            {flavors.length > 1
+                                ? '2 · Isi per kotak'
+                                : `${variant.flavor || 'Varian'} · Isi per kotak`}
                         </legend>
                         <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                             {sizesForFlavor.map((v) => {
@@ -146,7 +161,9 @@ export default function CartPopup({
                                     >
                                         <span className="font-display block text-2xl font-semibold leading-none">
                                             {v.pcs_per_box}
-                                            <span className="ml-1 font-sans text-xs font-semibold">pcs</span>
+                                            <span className="ml-1 font-sans text-xs font-semibold">
+                                                pcs
+                                            </span>
                                         </span>
                                         <span className="mt-1.5 block text-xs font-medium text-ink/65">
                                             {formatRupiah(v.price)} / box
@@ -159,10 +176,10 @@ export default function CartPopup({
 
                     <div className="flex items-center justify-between gap-4">
                         <div>
-                            <span className="cursor-default block text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
+                            <span className="block cursor-default text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
                                 Jumlah kotak
                             </span>
-                            <span className="cursor-default mt-1 block text-sm text-ink/60">
+                            <span className="mt-1 block cursor-default text-sm text-ink/60">
                                 <strong>{totalPcs}</strong> pcs total
                             </span>
                         </div>
@@ -177,7 +194,10 @@ export default function CartPopup({
                             >
                                 <Minus className="h-4 w-4" />
                             </button>
-                            <span className="w-10 text-center text-lg font-bold tabular-nums" aria-live="polite">
+                            <span
+                                className="w-10 text-center text-lg font-bold tabular-nums"
+                                aria-live="polite"
+                            >
                                 {boxes}
                             </span>
                             <button
@@ -194,20 +214,27 @@ export default function CartPopup({
 
                 <div className="flex items-center gap-4 border-t-[1.5px] border-ink bg-white p-4 sm:px-6">
                     <div className="min-w-0 flex-1">
-                        <span className="cursor-default block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
+                        <span className="block cursor-default text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
                             Subtotal
                         </span>
-                        <span className="font-display block text-2xl font-semibold tabular-nums leading-tight">
+                        <span className="font-display block text-2xl font-semibold leading-tight tabular-nums">
                             {formatRupiah(totalPrice)}
                         </span>
-                        <span className="cursor-default block text-[11px] text-ink/45">
-                            <strong>{boxes} box × {formatRupiah(pricePerBox)}</strong>
+                        <span className="block cursor-default text-[11px] text-ink/45">
+                            <strong>
+                                {boxes} box × {formatRupiah(pricePerBox)}
+                            </strong>
                         </span>
                     </div>
                     <button type="button" onClick={onClose} className="btn-ghost hidden sm:inline-flex">
                         Batal
                     </button>
-                    <button type="button" onClick={handleConfirm} className="btn-primary">
+                    <button
+                        type="button"
+                        onClick={handleConfirm}
+                        disabled={!variant.id}
+                        className="btn-primary disabled:opacity-50"
+                    >
                         Tambah ke keranjang
                     </button>
                 </div>

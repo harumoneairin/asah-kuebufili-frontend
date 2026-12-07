@@ -1,39 +1,83 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Plus, UtensilsCrossed } from 'lucide-react';
-import { mockProducts } from '../data/mockProducts';
+import { useState, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, Plus, Search, X, UtensilsCrossed, RefreshCw } from 'lucide-react';
+import { useProducts } from '../contexts/ProductContext';
 import { useCart } from '../contexts/CartContext';
+import { getProducts } from '../services/productService';
 import { formatRupiah } from '../utils/format';
 import CartPopup from '../components/customer/CartPopup';
 
-const ALL_MENUS = mockProducts.map((product) => ({
-    ...product,
-    category:
-        product.category || (product.id === 'prod-001' ? 'Pastri & Bolen' : 'Roti Manis'),
-}));
-
-const CATEGORIES = ['Semua', 'Pastri & Bolen', 'Roti Manis', 'Donat & Bolu'];
-
-function countFor(category) {
-    return category === 'Semua'
-        ? ALL_MENUS.length
-        : ALL_MENUS.filter((item) => item.category === category).length;
-}
-
-export function AllMenuPage() {
-    const [activeCategory, setActiveCategory] = useState('Semua');
-    const [selectedProduct, setSelectedProduct] = useState(null);
+function AllMenuCatalog({ initialSearch, onSyncUrlSearch }) {
+    const {
+        products: allProducts,
+        isLoading: isBaseLoading,
+        error: baseError,
+        refetch,
+    } = useProducts();
     const { addToCart } = useCart();
 
-    const visibleMenus =
-        activeCategory === 'Semua'
-            ? ALL_MENUS
-            : ALL_MENUS.filter((item) => item.category === activeCategory);
+    const [searchInput, setSearchInput] = useState(initialSearch);
+    const [searchedProducts, setSearchedProducts] = useState(null);
+    const [isSearching, setIsSearching] = useState(false);
+    const [searchError, setSearchError] = useState(null);
+    const [selectedProduct, setSelectedProduct] = useState(null);
+
+    const trimmedQuery = searchInput.trim();
+
+    useEffect(() => {
+        if (!trimmedQuery) {
+            return;
+        }
+
+        let cancelled = false;
+        const timer = setTimeout(async () => {
+            setIsSearching(true);
+            setSearchError(null);
+            try {
+                const results = await getProducts(trimmedQuery);
+                if (!cancelled) {
+                    setSearchedProducts(results);
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    const apiMessage = err?.response?.data?.error?.message;
+                    setSearchError(apiMessage || 'Gagal mencari produk');
+                }
+            } finally {
+                if (!cancelled) {
+                    setIsSearching(false);
+                }
+            }
+        }, 280);
+
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
+    }, [trimmedQuery]);
+
+    const handleSearchChange = (value) => {
+        setSearchInput(value);
+        if (!value.trim()) {
+            setSearchedProducts(null);
+            setSearchError(null);
+            setIsSearching(false);
+            onSyncUrlSearch('');
+        }
+    };
+
+    const handleSearchSubmit = (e) => {
+        e.preventDefault();
+        onSyncUrlSearch(trimmedQuery);
+    };
+
+    const visibleMenus = trimmedQuery ? (searchedProducts ?? allProducts) : allProducts;
+    const isLoading = trimmedQuery ? isSearching && searchedProducts === null : isBaseLoading;
+    const activeError = trimmedQuery ? searchError : baseError;
 
     return (
         <section className="px-5 pb-24 pt-10 sm:px-8 lg:px-12 lg:pt-14">
             <div className="mx-auto max-w-[1280px]">
-                {/* ---------- Kepala halaman ---------- */}
                 <Link
                     to="/"
                     className="group inline-flex items-center gap-2 text-sm font-semibold text-ink/65 transition-colors hover:text-ink"
@@ -47,139 +91,194 @@ export function AllMenuPage() {
                         Seluruh Menu
                     </h1>
                     <p className="max-w-sm text-ink/60 lg:col-span-4 lg:pb-3">
-                        Pilih kue dan roti, tentukan varian rasa dan jumlah kotak, lalu masukkan ke
+                        Pilih kue dan roti, tentukan varian rasa serta isi kotak, lalu masukkan ke
                         keranjang belanja.
                     </p>
                 </div>
 
-                {/* ---------- Filter kategori: gaya tab, bukan pil ---------- */}
-                <div
-                    className="mt-14 flex gap-7 overflow-x-auto border-b-[1.5px] border-ink [scrollbar-width:none]"
-                    role="tablist"
-                    aria-label="Kategori menu"
-                >
-                    {CATEGORIES.map((category) => {
-                        const isActive = activeCategory === category;
-                        return (
+                {/* Pencarian langsung ke GET /products?search= */}
+                <div className="mt-14 flex flex-col gap-4 border-b-[1.5px] border-ink pb-5 sm:flex-row sm:items-center sm:justify-between">
+                    <form
+                        onSubmit={handleSearchSubmit}
+                        className="relative w-full max-w-md"
+                        role="search"
+                    >
+                        <Search
+                            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/45"
+                            aria-hidden="true"
+                        />
+                        <input
+                            type="search"
+                            value={searchInput}
+                            onChange={(e) => handleSearchChange(e.target.value)}
+                            placeholder="Cari nama kue (misal: Bolen, Roti, Donat)…"
+                            className="w-full rounded-full border-[1.5px] border-ink/25 bg-white py-2.5 pl-11 pr-10 text-sm font-medium text-ink placeholder:text-ink/40 transition-colors focus:border-ink"
+                            aria-label="Cari produk di katalog"
+                        />
+                        {searchInput && (
                             <button
-                                key={category}
                                 type="button"
-                                role="tab"
-                                aria-selected={isActive}
-                                onClick={() => setActiveCategory(category)}
-                                className={`relative -mb-[1.5px] shrink-0 cursor-pointer whitespace-nowrap border-b-4 pb-3 pt-1 text-sm font-bold transition-colors ${
-                                    isActive
-                                        ? 'border-butter text-ink'
-                                        : 'border-transparent text-ink/45 hover:text-ink'
-                                }`}
+                                onClick={() => handleSearchChange('')}
+                                className="absolute right-3 top-1/2 grid h-6 w-6 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-ink/45 hover:bg-ink/5 hover:text-ink"
+                                aria-label="Bersihkan pencarian"
                             >
-                                {category}
-                                <sup className="ml-1 text-[0.65rem] font-semibold text-ink/40">
-                                    {countFor(category)}
-                                </sup>
+                                <X className="h-3.5 w-3.5" />
                             </button>
-                        );
-                    })}
+                        )}
+                    </form>
+
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-ink/50">
+                        {isLoading
+                            ? 'Memuat menu…'
+                            : `${visibleMenus.length} produk tersedia`}
+                    </p>
                 </div>
 
-                {/* ---------- Daftar menu ala menu cetak ---------- */}
-                <ol className="divide-y divide-ink/15">
-                    {visibleMenus.map((product, index) => {
-                        const flipped = index % 2 === 1;
-
-                        return (
-                            <li
-                                key={product.id}
-                                className="animate-rise grid gap-8 py-12 lg:grid-cols-12 lg:gap-x-12 lg:py-16"
-                                style={{ animationDelay: `${index * 70}ms` }}
-                            >
-                                {/* Foto */}
-                                <div
-                                    className={`relative lg:col-span-5 ${
-                                        flipped ? 'lg:order-2 lg:col-start-8' : ''
-                                    }`}
-                                >
-                                    <button
-                                        type="button"
-                                        onClick={() => setSelectedProduct(product)}
-                                        className={`group block w-full cursor-pointer overflow-hidden rounded-[6px] bg-sand ${
-                                            flipped ? 'aspect-[4/3]' : 'aspect-[5/4]'
-                                        }`}
-                                        aria-label={`Pilih varian ${product.name}`}
-                                    >
-                                        {product.image_url ? (
-                                            <img
-                                                src={product.image_url}
-                                                alt={product.name}
-                                                className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-                                                loading="lazy"
-                                            />
-                                        ) : (
-                                            <span className="grid h-full w-full place-items-center text-ink/30">
-                                                <UtensilsCrossed className="h-10 w-10" />
-                                            </span>
-                                        )}
-                                    </button>
-                                    <span
-                                        className={`outline-num pointer-events-none absolute -top-8 text-[4.5rem] ${
-                                            flipped ? '-right-2 lg:-right-5' : '-left-2 lg:-left-5'
-                                        }`}
-                                        aria-hidden="true"
-                                    >
-                                        {String(ALL_MENUS.indexOf(product) + 1).padStart(2, '0')}
-                                    </span>
+                {isLoading ? (
+                    <div className="space-y-12 py-14">
+                        {[0, 1].map((idx) => (
+                            <div key={idx} className="grid gap-8 lg:grid-cols-12 lg:gap-x-12">
+                                <div className="aspect-[5/4] animate-pulse rounded-[6px] bg-sand lg:col-span-5" />
+                                <div className="space-y-4 lg:col-span-6 lg:col-start-7">
+                                    <div className="h-10 w-2/3 animate-pulse rounded bg-sand" />
+                                    <div className="h-4 w-full animate-pulse rounded bg-sand" />
+                                    <div className="h-24 w-full animate-pulse rounded bg-sand" />
                                 </div>
+                            </div>
+                        ))}
+                    </div>
+                ) : activeError ? (
+                    <div className="my-16 rounded-[10px] border-[1.5px] border-ink bg-sand/50 p-8 text-center">
+                        <p className="font-display text-2xl font-medium">Gagal memuat katalog</p>
+                        <p className="mt-2 text-sm text-ink/60">{activeError}</p>
+                        <button type="button" onClick={refetch} className="btn-primary mt-6">
+                            <RefreshCw className="h-4 w-4" />
+                            Muat ulang
+                        </button>
+                    </div>
+                ) : visibleMenus.length === 0 ? (
+                    <div className="py-20 text-center">
+                        <p className="font-display text-2xl font-medium text-ink/75">
+                            {trimmedQuery
+                                ? `Tidak ada produk dengan kata "${trimmedQuery}".`
+                                : 'Belum ada menu yang aktif saat ini.'}
+                        </p>
+                        {trimmedQuery && (
+                            <button
+                                type="button"
+                                onClick={() => handleSearchChange('')}
+                                className="mt-4 cursor-pointer text-sm font-bold underline decoration-butter decoration-[3px] underline-offset-[6px]"
+                            >
+                                Tampilkan seluruh menu
+                            </button>
+                        )}
+                    </div>
+                ) : (
+                    <ol className="divide-y divide-ink/15">
+                        {visibleMenus.map((product, index) => {
+                            const flipped = index % 2 === 1;
+                            const variants = product.variants ?? [];
 
-                                {/* Teks & varian */}
-                                <div
-                                    className={`flex flex-col lg:col-span-6 ${
-                                        flipped ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7'
-                                    }`}
+                            return (
+                                <li
+                                    key={product.id}
+                                    className="animate-rise grid gap-8 py-12 lg:grid-cols-12 lg:gap-x-12 lg:py-16"
+                                    style={{ animationDelay: `${index * 70}ms` }}
                                 >
-                                    <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-ink/45">
-                                        {product.category}
-                                    </p>
-                                    <h2 className="font-display mt-3 text-4xl font-semibold leading-none tracking-[-0.035em] sm:text-5xl">
-                                        {product.name}
-                                    </h2>
-                                    <p className="mt-4 max-w-lg leading-relaxed text-ink/60">
-                                        {product.description}
-                                    </p>
-
-                                    <ul className="mt-8 max-w-lg space-y-3">
-                                        {product.variants.map((variant) => (
-                                            <li key={variant.id} className="flex items-baseline gap-2 text-[0.95rem]">
-                                                <span className="font-semibold">{variant.flavor}</span>
-                                                <span className="text-sm text-ink/45">
-                                                    <strong>{variant.pcs_per_box}</strong> pcs
-                                                </span>
-                                                <span className="leader" aria-hidden="true" />
-                                                <span className="font-bold tabular-nums">
-                                                    {formatRupiah(variant.price)}
-                                                </span>
-                                            </li>
-                                        ))}
-                                    </ul>
-
-                                    <div className="mt-9">
+                                    <div
+                                        className={`relative lg:col-span-5 ${
+                                            flipped ? 'lg:order-2 lg:col-start-8' : ''
+                                        }`}
+                                    >
                                         <button
                                             type="button"
                                             onClick={() => setSelectedProduct(product)}
-                                            className="btn-primary"
-                                            aria-label={`Tambah ${product.name} ke keranjang`}
+                                            className={`group block w-full cursor-pointer overflow-hidden rounded-[6px] bg-sand ${
+                                                flipped ? 'aspect-[4/3]' : 'aspect-[5/4]'
+                                            }`}
+                                            aria-label={`Pilih varian ${product.name}`}
                                         >
-                                            <Plus className="h-[18px] w-[18px]" strokeWidth={2.4} />
-                                            Pilih & tambah ke keranjang
+                                            {product.image_url ? (
+                                                <img
+                                                    src={product.image_url}
+                                                    alt={product.name}
+                                                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                                                    loading="lazy"
+                                                />
+                                            ) : (
+                                                <span className="grid h-full w-full place-items-center text-ink/30">
+                                                    <UtensilsCrossed className="h-10 w-10" />
+                                                </span>
+                                            )}
                                         </button>
+                                        <span
+                                            className={`outline-num pointer-events-none absolute -top-8 text-[4.5rem] ${
+                                                flipped
+                                                    ? '-right-2 lg:-right-5'
+                                                    : '-left-2 lg:-left-5'
+                                            }`}
+                                            aria-hidden="true"
+                                        >
+                                            {String(index + 1).padStart(2, '0')}
+                                        </span>
                                     </div>
-                                </div>
-                            </li>
-                        );
-                    })}
-                </ol>
 
-                {visibleMenus.length === 0 && (
-                    <p className="py-20 text-center text-ink/50">Belum ada menu di kategori ini.</p>
+                                    <div
+                                        className={`flex flex-col lg:col-span-6 ${
+                                            flipped ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7'
+                                        }`}
+                                    >
+                                        <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-ink/45">
+                                            {variants.length} pilihan varian
+                                        </p>
+                                        <h2 className="font-display mt-3 text-4xl font-semibold leading-none tracking-[-0.035em] sm:text-5xl">
+                                            {product.name}
+                                        </h2>
+                                        {product.description && (
+                                            <p className="mt-4 max-w-lg leading-relaxed text-ink/60">
+                                                {product.description}
+                                            </p>
+                                        )}
+
+                                        <ul className="mt-8 max-w-lg space-y-3">
+                                            {variants.map((variant) => (
+                                                <li
+                                                    key={variant.id}
+                                                    className="flex items-baseline gap-2 text-[0.95rem]"
+                                                >
+                                                    <span className="font-semibold">
+                                                        {variant.flavor}
+                                                    </span>
+                                                    <span className="text-sm text-ink/45">
+                                                        <strong>{variant.pcs_per_box}</strong> pcs
+                                                    </span>
+                                                    <span className="leader" aria-hidden="true" />
+                                                    <span className="font-bold tabular-nums">
+                                                        {formatRupiah(variant.price)}
+                                                    </span>
+                                                </li>
+                                            ))}
+                                        </ul>
+
+                                        <div className="mt-9">
+                                            <button
+                                                type="button"
+                                                onClick={() => setSelectedProduct(product)}
+                                                className="btn-primary"
+                                                aria-label={`Tambah ${product.name} ke keranjang`}
+                                            >
+                                                <Plus
+                                                    className="h-[18px] w-[18px]"
+                                                    strokeWidth={2.4}
+                                                />
+                                                Pilih & tambah ke keranjang
+                                            </button>
+                                        </div>
+                                    </div>
+                                </li>
+                            );
+                        })}
+                    </ol>
                 )}
             </div>
 
@@ -190,11 +289,31 @@ export function AllMenuPage() {
                     onClose={() => setSelectedProduct(null)}
                     onConfirm={(product, variant, boxes) => {
                         addToCart(product, variant, boxes);
-                        setSelectedProduct(null);
                     }}
                 />
             )}
         </section>
+    );
+}
+
+export function AllMenuPage() {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const urlSearch = searchParams.get('search') ?? '';
+
+    const handleSyncUrlSearch = (nextQuery) => {
+        if (nextQuery) {
+            setSearchParams({ search: nextQuery }, { replace: true });
+        } else {
+            setSearchParams({}, { replace: true });
+        }
+    };
+
+    return (
+        <AllMenuCatalog
+            key={urlSearch}
+            initialSearch={urlSearch}
+            onSyncUrlSearch={handleSyncUrlSearch}
+        />
     );
 }
 

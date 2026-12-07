@@ -3,26 +3,39 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ShoppingBag, Menu, Search, X, ArrowUpRight } from 'lucide-react';
 import logoUrl from '../../assets/kue-bu-fili-logo.png';
 import { useCart } from '../../contexts/CartContext';
+import { useStore } from '../../contexts/StoreContext';
 import { STORE } from '../../utils/format';
 import ListCartPopup from './ListCartPopup';
 import SearchHeader from './SearchHeader';
 
-const NAV_ITEMS = [
-    { label: 'Menu', to: '/menu' },
-    { label: 'Kunjungi Kami', href: STORE.mapsUrl },
-    { label: 'Kontak', href: STORE.whatsappUrl },
-];
-
 export function Header() {
     const { totalBoxCount } = useCart();
+    const { isStoreOpen, closedMessage, whatsappUrl } = useStore();
     const navigate = useNavigate();
     const [isCartOpen, setIsCartOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [isNavOpen, setIsNavOpen] = useState(false);
     const closeNav = () => setIsNavOpen(false);
 
+    const navItems = [
+        { label: 'Menu', to: '/menu' },
+        { label: 'Cek Pesanan', to: '/orders' },
+        { label: 'Kunjungi Kami', href: STORE.mapsUrl },
+        { label: 'Kontak', href: whatsappUrl },
+    ];
+
     return (
         <header className="sticky top-0 z-30 border-b border-ink/10 bg-cream">
+            {!isStoreOpen && (
+                <div
+                    role="status"
+                    className="bg-ink px-5 py-2 text-center text-xs font-semibold text-cream sm:px-8"
+                >
+                    <span className="mr-2 inline-block h-2 w-2 rounded-full bg-butter" aria-hidden="true" />
+                    {closedMessage}
+                </div>
+            )}
+
             <div className="mx-auto flex h-[78px] max-w-[1360px] items-center gap-6 px-5 sm:px-8 lg:px-12">
                 <Link
                     to="/"
@@ -49,13 +62,9 @@ export function Header() {
                     className="ml-auto hidden items-center gap-9 text-sm font-semibold lg:flex"
                     aria-label="Navigasi utama"
                 >
-                    {NAV_ITEMS.map((item) =>
+                    {navItems.map((item) =>
                         item.to ? (
-                            <NavLink
-                                key={item.label}
-                                to={item.to}
-                                className="nav-link"
-                            >
+                            <NavLink key={item.label} to={item.to} className="nav-link">
                                 {item.label}
                             </NavLink>
                         ) : (
@@ -105,7 +114,9 @@ export function Header() {
                             <span className="hidden sm:inline">Keranjang</span>
                             <span
                                 className={`grid h-8 min-w-8 place-items-center rounded-full px-2 text-xs tabular-nums transition-colors ${
-                                    totalBoxCount > 0 ? 'bg-butter text-ink' : 'bg-cream/15 text-cream/70'
+                                    totalBoxCount > 0
+                                        ? 'bg-butter text-ink'
+                                        : 'bg-cream/15 text-cream/70'
                                 }`}
                                 aria-label={`${totalBoxCount} kotak di keranjang`}
                             >
@@ -136,14 +147,13 @@ export function Header() {
                 </div>
             </div>
 
-            {/* Panel navigasi mobile */}
             {isNavOpen && (
                 <nav
                     className="animate-rise border-t border-ink/10 bg-cream px-5 pb-8 pt-4 sm:px-8 lg:hidden"
                     aria-label="Navigasi mobile"
                 >
                     <ul className="divide-y divide-ink/10">
-                        {NAV_ITEMS.map((item, index) => {
+                        {navItems.map((item, index) => {
                             const content = (
                                 <>
                                     <span className="text-xs font-bold tabular-nums text-ink/35">
