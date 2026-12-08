@@ -77,11 +77,11 @@ export default function NotificationBell({ onOpen }) {
         aria-label={count > 0 ? `Notifikasi, ${count} pesanan baru` : 'Notifikasi'}
         aria-haspopup="true"
         aria-expanded={open}
-        className="relative flex h-[42px] w-[42px] items-center justify-center rounded-xl bg-white text-neutral-800 shadow-[0_1px_6px_rgba(0,0,0,0.14)] transition-colors hover:bg-brand-50 lg:h-12 lg:w-12"
+        className="relative flex h-[2.625rem] w-[2.625rem] items-center justify-center rounded-xl bg-white text-neutral-800 shadow-[0_1px_6px_rgba(0,0,0,0.14)] transition-colors hover:bg-brand-50 lg:h-12 lg:w-12"
       >
-        <Bell className="h-[18px] w-[18px] lg:h-5 lg:w-5" />
+        <Bell className="h-[1.125rem] w-[1.125rem] lg:h-5 lg:w-5" />
         {count > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[12px] font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[0.75rem] font-bold text-white">
             {count > 99 ? '99+' : count}
           </span>
         )}
@@ -113,7 +113,7 @@ export default function NotificationBell({ onOpen }) {
                     >
                       <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-red-600" aria-hidden="true" />
                       <span className="min-w-0">
-                        <span className="block truncate text-[15px] font-semibold sm:text-base">{o.order_code}</span>
+                        <span className="block truncate text-[0.9375rem] font-semibold sm:text-base">{o.order_code}</span>
                         <span className="block truncate text-sm text-neutral-600">
                           {o.customer_name} | {formatRupiah(o.total_amount)}
                         </span>
@@ -128,7 +128,7 @@ export default function NotificationBell({ onOpen }) {
           <Link
             to="/admin/orders?status=MENUNGGU_KONFIRMASI"
             onClick={() => setOpen(false)}
-            className="block border-t border-neutral-200 px-4 py-3 text-center text-[15px] font-semibold text-brand-700 hover:bg-brand-50 sm:text-base"
+            className="block border-t border-neutral-200 px-4 py-3 text-center text-[0.9375rem] font-semibold text-brand-700 hover:bg-brand-50 sm:text-base"
           >
             Lihat semua pesanan
           </Link>

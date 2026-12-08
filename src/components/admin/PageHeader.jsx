@@ -16,7 +16,7 @@ export default function PageHeader({ title, subtitle, backTo }) {
             <ArrowLeft className="h-5 w-5 sm:h-6 sm:w-6" />
           </Link>
         )}
-        <h1 className="text-2xl font-bold sm:text-[32px]">{title}</h1>
+        <h1 className="text-2xl font-bold sm:text-[2rem]">{title}</h1>
       </div>
       {subtitle && <p className="mt-1 text-base text-neutral-600 sm:text-lg">{subtitle}</p>}
     </header>

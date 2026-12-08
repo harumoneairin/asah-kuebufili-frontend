@@ -13,7 +13,7 @@ export default function OrderStatusBadge({ status, large = false, className = ''
   return (
     <span
       className={`inline-block whitespace-nowrap rounded-full font-bold ${
-        large ? 'px-3.5 py-1.5 text-sm sm:text-lg' : 'px-2.5 py-1 text-[11px] uppercase leading-none tracking-wide sm:text-xs md:px-3.5 md:py-1.5 md:text-sm'
+        large ? 'px-3.5 py-1.5 text-sm sm:text-lg' : 'px-2.5 py-1 text-[0.6875rem] uppercase leading-none tracking-wide sm:text-xs md:px-3.5 md:py-1.5 md:text-sm'
       } ${meta.className} ${className}`}
     >
       {meta.label}

@@ -123,7 +123,7 @@ function handleProducts(config, method, url) {
 
   if (id && method === 'delete') {
     products.splice(index, 1)
-    return { status: 200, body: ok({}, 'Produk berhasil dihapus') }
+    return { status: 200, body: ok({ id, deleted_type: 'hard_delete' }, 'Produk berhasil dihapus') }
   }
   return null
 }
@@ -246,7 +246,7 @@ function handleOrders(config, method, url, body) {
 
   if (match[2] === '/payment-proof' && method === 'post') {
     if (!['BELUM_DIBAYAR', 'MENUNGGU_KONFIRMASI'].includes(order.status)) return fail(409, 'INVALID_STATE_TRANSITION', 'Bukti pembayaran tidak dapat diunggah pada status ini')
-    const file = body?.get?.('proof_image')
+    const file = body?.get?.('payment_proof')
     if (!file) return fail(400, 'VALIDATION_ERROR', 'Gambar bukti pembayaran wajib diunggah')
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return fail(415, 'UNSUPPORTED_FILE_TYPE', 'Format gambar harus JPG, PNG, atau WEBP')
     if (file.size > 5 * 1024 * 1024) return fail(413, 'PAYLOAD_TOO_LARGE', 'Ukuran gambar maksimal 5 MB')
@@ -271,11 +271,17 @@ function handle(config) {
   }
 
   if (url.endsWith('/admin/store/settings') && method === 'patch') {
-    const { payment_info: pay, seller_whatsapp: wa, ...rest } = body || {}
+    // Meniru BE: info pembayaran berupa field datar; key yang tidak dikenal (mis. payment_info) ditolak 400
+    const { bank_name, account_number, account_name, seller_whatsapp: wa, ...rest } = body || {}
+    const known = ['is_open', 'closed_message', 'pickup_note']
+    if (Object.keys(rest).some((k) => !known.includes(k))) return fail(400, 'VALIDATION_ERROR', 'Data pengaturan toko tidak valid')
+    if (rest.closed_message && rest.closed_message.length > 500) return fail(400, 'VALIDATION_ERROR', 'Data pengaturan toko tidak valid')
+    if (rest.pickup_note && rest.pickup_note.length > 1000) return fail(400, 'VALIDATION_ERROR', 'Data pengaturan toko tidak valid')
     Object.assign(state, rest)
     if (wa !== undefined) state.seller_whatsapp = normalizeWa(wa)
-    if (pay === null) state.payment_info = { ...state.payment_info, bank_name: '', account_number: '', account_name: '' }
-    else if (pay) Object.assign(state.payment_info, pay)
+    if (bank_name !== undefined) state.payment_info.bank_name = bank_name
+    if (account_number !== undefined) state.payment_info.account_number = account_number
+    if (account_name !== undefined) state.payment_info.account_name = account_name
     return { status: 200, body: ok(structuredClone(state), 'Pengaturan toko berhasil diubah') }
   }
 

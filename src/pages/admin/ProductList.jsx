@@ -77,10 +77,16 @@ export default function ProductList() {
     const product = deleteTarget
     setBusy(true)
     try {
-      await deleteProduct(product.id)
+      const result = await deleteProduct(product.id)
       // Ambil ulang daftar: jika produk sudah pernah dipesan, server hanya menonaktifkannya
       setProducts(await getAdminProducts())
-      setToast({ type: 'success', message: `${product.name} berhasil dihapus.` })
+      setToast({
+        type: 'success',
+        message:
+          result?.deleted_type === 'soft_delete'
+            ? `${product.name} sudah pernah dipesan, jadi hanya ditandai Tidak Tersedia.`
+            : `${product.name} berhasil dihapus.`,
+      })
     } catch (err) {
       setToast({ type: 'error', message: getErrorMessage(err, 'Gagal menghapus produk.') })
     } finally {
@@ -186,7 +192,7 @@ export default function ProductList() {
         title="Hapus Produk?"
         message={
           <>
-            <b>{deleteTarget?.name}</b> akan dihapus dan tidak lagi ditampilkan di katalog.
+            <b>{deleteTarget?.name}</b> akan dihapus dan tidak lagi ditampilkan di katalog. Jika sudah pernah dipesan, produk hanya ditandai Tidak Tersedia.
           </>
         }
         confirmLabel="Hapus"

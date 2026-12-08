@@ -20,10 +20,11 @@ export async function updateOrderStatus(code, status, cancelReason) {
   return res.data.data
 }
 
-// POST /admin/orders/:code/payment-proof (multipart, field `proof_image`) -> unggah bukti atas nama pembeli
+// POST /admin/orders/:code/payment-proof (multipart, field `payment_proof`, sesuai BE) -> unggah bukti atas nama pembeli
+// Catatan: kontrak bagian 7 menulis `proof_image`; BE memakai `payment_proof`. Samakan dengan BE bila nanti berubah.
 export async function uploadPaymentProof(code, file) {
   const form = new FormData()
-  form.append('proof_image', file)
+  form.append('payment_proof', file)
   const res = await api.post(`/admin/orders/${encodeURIComponent(code)}/payment-proof`, form)
   return res.data.data
 }

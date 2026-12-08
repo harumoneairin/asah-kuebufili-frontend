@@ -125,18 +125,10 @@ export default function StoreSettings() {
     if (form.seller_whatsapp !== initial.seller_whatsapp) {
       patch.seller_whatsapp = cleanWhatsapp(form.seller_whatsapp)
     }
-    const paymentChanged = ['bank_name', 'account_number', 'account_name'].some(
-      (key) => form[key] !== initial[key],
-    )
-    if (paymentChanged) {
-      const payment = {
-        bank_name: form.bank_name.trim(),
-        account_number: form.account_number.replace(/\s/g, ''),
-        account_name: form.account_name.trim(),
-      }
-      // Semua kosong = admin mengosongkan info pembayaran
-      patch.payment_info = Object.values(payment).every((v) => !v) ? null : payment
-    }
+    // Info pembayaran dikirim sebagai field datar (sesuai BE). Kosong ('') = dihapus, BE menyimpannya sebagai null
+    if (form.bank_name !== initial.bank_name) patch.bank_name = form.bank_name.trim()
+    if (form.account_number !== initial.account_number) patch.account_number = form.account_number.replace(/\s/g, '')
+    if (form.account_name !== initial.account_name) patch.account_name = form.account_name.trim()
     return patch
   }
 
@@ -241,6 +233,7 @@ export default function StoreSettings() {
             <TextArea
               id="closed_message"
               rows={2}
+              maxLength={500}
               value={form.closed_message}
               onChange={onInput('closed_message')}
               placeholder="Contoh: Toko sedang tutup. Silakan pesan kembali di jam operasional kami."
@@ -257,7 +250,7 @@ export default function StoreSettings() {
         <Card title="Informasi Pembayaran">
           <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8">
             <div className="flex flex-col items-center gap-4">
-              <div className="flex aspect-square w-full max-w-[220px] items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-white">
+              <div className="flex aspect-square w-full max-w-[13.75rem] items-center justify-center overflow-hidden rounded-xl border border-neutral-200 bg-white">
                 {qrisSrc ? (
                   <img src={qrisSrc} alt="QRIS pembayaran" className="h-full w-full object-contain" />
                 ) : (
@@ -268,7 +261,7 @@ export default function StoreSettings() {
                 )}
               </div>
               {qrisNew && (
-                <p className="max-w-[220px] truncate text-sm text-neutral-600">
+                <p className="max-w-[13.75rem] truncate text-sm text-neutral-600">
                   Baru: {qrisNew.file.name} (belum disimpan)
                 </p>
               )}
@@ -282,12 +275,12 @@ export default function StoreSettings() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex w-full max-w-[220px] items-center justify-center gap-2 rounded-xl border border-brand-700 bg-transparent px-5 py-3 font-semibold text-brand-700 transition-colors hover:bg-brand-50"
+                className="flex w-full max-w-[13.75rem] items-center justify-center gap-2 rounded-xl border border-brand-700 bg-transparent px-5 py-3 font-semibold text-brand-700 transition-colors hover:bg-brand-50"
               >
                 <Download className="h-4 w-4" />
                 {qrisSrc ? 'Ganti QRIS' : 'Unggah QRIS'}
               </button>
-              <p className="max-w-[220px] text-center text-xs text-neutral-500">JPG, PNG, atau WEBP. Maks. 5 MB.</p>
+              <p className="max-w-[13.75rem] text-center text-xs text-neutral-500">JPG, PNG, atau WEBP. Maks. 5 MB.</p>
             </div>
 
             <div className="flex flex-col gap-4 lg:gap-5">
@@ -332,6 +325,7 @@ export default function StoreSettings() {
               id="pickup_note"
               aria-label="Catatan pengambilan"
               rows={3}
+              maxLength={1000}
               value={form.pickup_note}
               onChange={onInput('pickup_note')}
               placeholder="Contoh: Pesanan dapat diambil di toko kami. Jika menggunakan kurir, pembeli memesan sendiri dan kurir mengambil di lokasi toko."
@@ -359,7 +353,7 @@ export default function StoreSettings() {
           <button
             type="submit"
             disabled={saving || !dirty}
-            className="flex items-center gap-2 rounded-xl bg-brand-700 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center gap-2 rounded-xl bg-[#EFC356] px-6 py-3 text-base font-semibold text-black shadow-sm transition-colors hover:bg-[#EFC356]/70 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving && <Loader2 className="h-4 w-4 animate-spin" />}
             {saving ? 'Menyimpan...' : 'Simpan Perubahan'}

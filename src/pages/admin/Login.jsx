@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChefHat, Eye, EyeOff, Loader2, Lock, User } from 'lucide-react'
+import { Eye, EyeOff, Loader2, Lock, User } from 'lucide-react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../../services/api'
 import { login } from '../../services/authService'
@@ -57,15 +57,13 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-white lg:flex lg:items-center lg:justify-center lg:p-8">
-      <div className="mx-auto w-full lg:grid lg:min-h-[640px] lg:max-w-[1080px] lg:grid-cols-2 lg:overflow-hidden lg:rounded-3xl lg:bg-white lg:shadow-[0_24px_70px_-20px_rgba(95,49,23,0.35)]">
+      <div className="mx-auto w-full lg:grid lg:min-h-[40rem] lg:max-w-[67.5rem] lg:grid-cols-2 lg:overflow-hidden lg:rounded-3xl lg:bg-white lg:shadow-[0_24px_70px_-20px_rgba(95,49,23,0.35)]">
         <OrnamentPanel />
 
         <div className="flex min-h-screen flex-col px-6 pb-8 pt-8 lg:min-h-0 sm:mx-auto sm:max-w-md sm:px-0 sm:pt-12 lg:max-w-none lg:px-14 lg:py-12 xl:px-16">
           {/* logo */}
           <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-md shadow-brand-600/25">
-              <ChefHat className="h-6 w-6" strokeWidth={1.8} />
-            </span>
+            <img src="/logo.png" alt="Logo Kue Bu Fili" className="h-16 w-16 shrink-0 object-contain" />
             <div className="leading-tight">
               <p className="text-lg font-bold">Kue Bu Fili</p>
               <p className="text-sm text-neutral-500">Home Bakery</p>

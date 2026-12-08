@@ -13,9 +13,9 @@ export default function AdminLayout() {
   if (!getToken()) return <Navigate to="/admin/login" replace />
 
   return (
-    <div className="min-h-screen xl:flex xl:gap-6 xl:p-6">
+    <div className="min-h-screen lg:flex lg:gap-6 lg:p-6">
       {/* Sidebar desktop */}
-      <aside className="hidden w-72 shrink-0 xl:block">
+      <aside className="hidden w-72 shrink-0 lg:block">
         <div className="sticky top-6 h-[calc(100vh-3rem)]">
           <Sidebar />
         </div>
@@ -29,23 +29,23 @@ export default function AdminLayout() {
           onClick={() => setMenuOpen((open) => !open)}
           aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
           aria-expanded={menuOpen}
-          className="flex h-[42px] w-[42px] items-center justify-center rounded-xl bg-white shadow-[0_1px_6px_rgba(0,0,0,0.14)] xl:hidden"
+          className="flex h-[2.625rem] w-[2.625rem] items-center justify-center rounded-xl bg-white shadow-[0_1px_6px_rgba(0,0,0,0.14)] lg:hidden"
         >
-          {menuOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
+          {menuOpen ? <X className="h-[1.125rem] w-[1.125rem]" /> : <Menu className="h-[1.125rem] w-[1.125rem]" />}
         </button>
       </div>
 
       {/* Menu dropdown (HP) */}
       {menuOpen && (
         <>
-          <div className="fixed inset-0 z-30 xl:hidden" onClick={() => setMenuOpen(false)} />
-          <div className="fixed right-4 top-[4.0625rem] z-40 w-60 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-2.5 shadow-[0_6px_20px_rgba(0,0,0,0.10)] xl:hidden">
+          <div className="fixed inset-0 z-30 lg:hidden" onClick={() => setMenuOpen(false)} />
+          <div className="fixed right-4 top-[4.0625rem] z-40 w-60 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-2.5 shadow-[0_6px_20px_rgba(0,0,0,0.10)] lg:hidden">
             <Sidebar compact onNavigate={() => setMenuOpen(false)} />
           </div>
         </>
       )}
 
-      <div className="min-w-0 flex-1 px-4 pb-10 pt-4 xl:px-2 xl:pt-2">
+      <div className="min-w-0 flex-1 px-4 pb-10 pt-4 lg:px-2 lg:pt-2">
         <Outlet />
       </div>
     </div>

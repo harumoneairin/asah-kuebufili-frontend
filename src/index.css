@@ -11,6 +11,15 @@
   --color-brand-800: #5f3117;
   --color-surface: #fafafa;
   --color-sidebar: #f1f1f1;
+  --color-sidebar-bg: #5f3117;
+}
+
+/* Desain dibuat pada zoom browser 80%. Di layar lebar (>= 1024px) skala dasar diturunkan ke 80%
+   supaya tampilan di zoom 100% (mis. setelah deploy) sama dengan saat desain dibuat. Ukuran rem ikut mengecil. */
+@media (min-width: 64rem) {
+  html {
+    font-size: 80%;
+  }
 }
 
 body {

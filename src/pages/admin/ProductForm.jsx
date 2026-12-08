@@ -203,7 +203,7 @@ export default function ProductForm() {
       {header}
 
       <form onSubmit={handleSubmit} noValidate className="flex min-w-0 flex-col gap-4 lg:gap-5">
-        <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] xl:gap-5">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-5">
           {/* Informasi produk */}
           <Card title="Informasi Produk">
             <div className="flex flex-col gap-4">
@@ -211,12 +211,13 @@ export default function ProductForm() {
                 <TextInput id="name" maxLength={100} value={form.name} onChange={setField('name')} invalid={Boolean(errors.name)} placeholder="Contoh: Bolen" />
               </Field>
               <Field label="Deskripsi" htmlFor="description">
-                <TextArea id="description" rows={3} value={form.description} onChange={setField('description')} placeholder="Tuliskan deskripsi produk (opsional)" />
+                <TextArea id="description" rows={3} maxLength={1000} value={form.description} onChange={setField('description')} placeholder="Tuliskan deskripsi produk (opsional)" />
               </Field>
+
               <div>
-                <p className="mb-1.5 text-base font-medium sm:text-[17px]">Foto Produk</p>
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4">
-                  <div className="flex h-[120px] w-[120px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-neutral-100 sm:h-[150px] sm:w-[150px] xl:h-[170px] xl:w-[170px]">
+                <p className="mb-1.5 text-base font-medium sm:text-[1.0625rem]">Foto Produk</p>
+                <div className="flex flex-row items-stretch gap-3 sm:gap-4">
+                  <div className="flex h-[7.5rem] w-[7.5rem] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-neutral-100 sm:h-[9.375rem] sm:w-[9.375rem] xl:h-[10.625rem] xl:w-[10.625rem]">
                     {imageSrc ? (
                       <img src={imageSrc} alt="Foto produk" className="h-full w-full object-cover" />
                     ) : (
@@ -239,13 +240,13 @@ export default function ProductForm() {
               </div>
             </div>
           </Card>
-
+          
           {/* Varian produk */}
           <Card title="Varian Produk">
             <p className="-mt-1 mb-4 text-neutral-600">Tambahkan minimal satu varian. Kombinasi rasa dan isi per kotak tidak boleh sama.</p>
 
             {/* Judul kolom (desktop) */}
-            <div className={`${ROW_COLS} mb-2 items-center rounded-xl bg-sidebar px-2 py-2 text-center text-sm font-semibold leading-tight sm:px-3 sm:py-2.5 sm:text-[16px]`}>
+            <div className={`${ROW_COLS} mb-2 items-center rounded-xl bg-sidebar px-2 py-2 text-center text-sm font-semibold leading-tight sm:px-3 sm:py-2.5 sm:text-[1rem]`}>
               <span>Rasa</span>
               <span>Isi per Kotak (pcs)</span>
               <span>Harga per Kotak (Rp)</span>
@@ -275,7 +276,7 @@ export default function ProductForm() {
                         title={rows.length === 1 ? 'Minimal satu varian' : 'Hapus varian'}
                         className="flex h-10 w-9 items-center justify-center rounded-lg text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent sm:w-10"
                       >
-                        <Trash2 className="h-[18px] w-[18px]" />
+                        <Trash2 className="h-[1.125rem] w-[1.125rem]" />
                       </button>
                     </div>
                     {(e.flavor || e.pcs_per_box || e.price || e.combo) && (

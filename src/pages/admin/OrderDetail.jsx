@@ -26,7 +26,7 @@ const UPLOADER_LABEL = { BUYER: 'Pelanggan', ADMIN: 'Admin' }
 function buildTimeline(order) {
   return [
     ['Pemesanan', order.created_at],
-    ['Pembayaran', order.paid_at],
+    ['Pembayaran', order.paid_at ?? order.payment_proof_uploaded_at],
     ['Dikonfirmasi', order.confirmed_at],
     ['Diproses', order.processed_at],
     ['Selesai', order.completed_at],
@@ -201,7 +201,7 @@ function OrderDetailContent({ code }) {
       <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handleFile} />
 
       {/* Kode + status + aksi */}
-      <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-3 sm:mb-6">
+      <div className="mb-5 mt-8 flex flex-wrap items-center gap-x-3 gap-y-3 sm:mb-6 sm:mt-10">
         <span className="rounded-xl bg-sidebar px-3.5 py-2 text-lg font-bold sm:px-4 sm:text-2xl">{order.order_code}</span>
         <OrderStatusBadge status={order.status} large />
 
@@ -227,11 +227,15 @@ function OrderDetailContent({ code }) {
           </div>
         )}
 
-        {order.status === 'DIBATALKAN' && order.cancelled_by && (
+        {order.status === 'DIBATALKAN' && (order.cancelled_by || order.cancel_reason) && (
           <p className="w-full text-sm text-neutral-600 sm:ml-auto sm:w-auto sm:text-right sm:text-base">
-            Dibatalkan oleh
-            <span className="block text-lg font-bold text-red-700 sm:text-xl">{order.cancelled_by === 'ADMIN' ? 'Admin' : 'Pelanggan'}</span>
-            {order.cancel_reason && <span className="mt-0.5 block max-w-xs break-words text-[15px] italic sm:ml-auto">Alasan: {order.cancel_reason}</span>}
+            {order.cancelled_by && (
+              <>
+                Dibatalkan oleh
+                <span className="block text-lg font-bold text-red-700 sm:text-xl">{order.cancelled_by === 'ADMIN' ? 'Admin' : 'Pelanggan'}</span>
+              </>
+            )}
+            {order.cancel_reason && <span className="mt-0.5 block max-w-xs break-words text-[0.9375rem] italic sm:ml-auto">Alasan: {order.cancel_reason}</span>}
           </p>
         )}
       </div>
@@ -312,7 +316,7 @@ function OrderDetailContent({ code }) {
       </div>
 
       {/* Riwayat teks */}
-      <dl className="mb-6 flex flex-col gap-1.5 text-[15px] italic sm:mb-8 sm:gap-2 sm:text-base">
+      <dl className="mb-6 flex flex-col gap-1.5 text-[0.9375rem] italic sm:mb-8 sm:gap-2 sm:text-base">
         {timeline.map(([label, at]) => (
           <div key={label} className="flex justify-between gap-4">
             <dt>{label}</dt>
@@ -327,7 +331,7 @@ function OrderDetailContent({ code }) {
       <div className="hidden overflow-x-auto rounded-2xl bg-white p-3 shadow-[0_2px_16px_rgba(0,0,0,0.05)] lg:block">
         <table className="w-full text-left">
           <thead>
-            <tr className="bg-sidebar text-[15px] font-semibold lg:text-base">
+            <tr className="bg-sidebar text-[0.9375rem] font-semibold lg:text-base">
               <th className="rounded-l-xl px-4 py-3">Produk</th>
               <th className="px-3 py-3">Varian</th>
               <th className="px-3 py-3 text-center">Jumlah Kotak</th>
@@ -357,11 +361,11 @@ function OrderDetailContent({ code }) {
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold">{it.product_name}</p>
-                <p className="text-[15px] text-neutral-600">{it.variant_name}</p>
+                <p className="text-[0.9375rem] text-neutral-600">{it.variant_name}</p>
               </div>
               <p className="whitespace-nowrap font-semibold">{formatRupiah(it.subtotal)}</p>
             </div>
-            <p className="mt-1.5 text-[15px] text-neutral-600">
+            <p className="mt-1.5 text-[0.9375rem] text-neutral-600">
               {it.box_count} kotak × {formatRupiah(it.price)} | {it.quantity} pcs
             </p>
           </li>
@@ -410,7 +414,7 @@ function OrderDetailContent({ code }) {
           value={cancelReason}
           onChange={(e) => setCancelReason(e.target.value)}
           placeholder="Contoh: stok habis"
-          className="w-full resize-none rounded-xl border border-neutral-200 px-3 py-2 text-[15px] outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
+          className="w-full resize-none rounded-xl border border-neutral-200 px-3 py-2 text-[0.9375rem] outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15"
         />
         <p className="mt-1 text-right text-xs text-neutral-500">{cancelReason.length}/200</p>
       </ConfirmDialog>

@@ -25,13 +25,13 @@ function StatusCard({ card, value, loading, hint }) {
   return (
     <Link
       to={`/admin/orders?status=${card.status}`}
-      className="flex h-full min-h-[110px] items-center gap-3 rounded-2xl bg-white p-3.5 shadow-[0_2px_16px_rgba(0,0,0,0.05)] transition-shadow hover:shadow-[0_4px_20px_rgba(0,0,0,0.09)] sm:min-h-[145px] sm:gap-5 sm:p-5"
+      className="flex h-full min-h-[6.875rem] items-center gap-3 rounded-2xl bg-white p-3.5 shadow-[0_2px_16px_rgba(0,0,0,0.05)] transition-shadow hover:shadow-[0_4px_20px_rgba(0,0,0,0.09)] sm:min-h-[9.0625rem] sm:gap-5 sm:p-5"
     >
       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${card.tone}`}>
         <Icon className="h-5 w-5 sm:h-7 sm:w-7" aria-hidden="true" />
       </span>
       <span className="min-w-0">
-        <span className="block text-[13px] leading-tight text-neutral-600 sm:text-lg">{card.label}</span>
+        <span className="block text-[0.8125rem] leading-tight text-neutral-600 sm:text-lg">{card.label}</span>
         <span className="block text-2xl font-bold leading-tight sm:text-4xl">{loading ? '–' : value}</span>
         {hint && !loading && <span className="block text-xs font-medium text-brand-700 sm:text-sm">{hint}</span>}
       </span>
@@ -79,7 +79,7 @@ export default function Dashboard() {
       {store && (
         <Link
           to="/admin/store-settings"
-          className={`mt-0 mb-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium sm:mt-1 sm:mb-10 sm:text-[15px] ${
+          className={`mt-0 mb-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium sm:mt-1 sm:mb-10 sm:text-[0.9375rem] ${
             store.is_open ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
           }`}
         >

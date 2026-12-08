@@ -31,7 +31,7 @@ const DATE_OPTIONS = [
 ]
 
 const selectClass =
-  'w-full appearance-none rounded-xl border border-neutral-200 bg-white py-2.5 pl-10 pr-9 text-[15px] outline-none transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 sm:py-3 sm:text-base'
+  'w-full appearance-none rounded-xl border border-neutral-200 bg-white py-2.5 pl-10 pr-9 text-[0.9375rem] outline-none transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 sm:py-3 sm:text-base'
 
 // Rentang tanggal [dari, sampai] dalam "YYYY-MM-DD" (WIB); null = tanpa batas
 function getRange(mode, from, to) {
@@ -147,7 +147,7 @@ export default function OrderList() {
             onChange={(e) => withReset(setQuery)(e.target.value)}
             placeholder="Cari kode pesanan atau nama pelanggan"
             aria-label="Cari pesanan"
-            className="w-full rounded-xl border border-neutral-200 bg-white py-2.5 pl-9 pr-3 text-[15px] outline-none transition-colors placeholder:text-neutral-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 sm:py-3 sm:pl-11 sm:text-base"
+            className="w-full rounded-xl border border-neutral-200 bg-white py-2.5 pl-9 pr-3 text-[0.9375rem] outline-none transition-colors placeholder:text-neutral-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 sm:py-3 sm:pl-11 sm:text-base"
           />
         </div>
         <div className="relative sm:w-56">
@@ -183,7 +183,7 @@ export default function OrderList() {
               aria-selected={active}
               onClick={() => setStatus(f.value)}
               className={`shrink-0 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors sm:px-5 sm:py-2.5 sm:text-base ${
-                active ? 'bg-brand-700 text-white' : 'bg-neutral-200/70 text-neutral-800 hover:bg-neutral-200'
+                active ? 'bg-[#EFC356] text-black' : 'bg-neutral-200/70 text-neutral-800 hover:bg-neutral-200'
               }`}
             >
               {f.label}
@@ -204,7 +204,7 @@ export default function OrderList() {
               value={sort}
               onChange={(e) => withReset(setSort)(e.target.value)}
               aria-label="Urutkan pesanan"
-              className="appearance-none rounded-xl border border-neutral-200 bg-white py-1.5 pl-3 pr-8 text-sm font-medium text-neutral-900 outline-none focus:border-brand-600 sm:py-2 sm:text-[15px]"
+              className="appearance-none rounded-xl border border-neutral-200 bg-white py-1.5 pl-3 pr-8 text-sm font-medium text-neutral-900 outline-none focus:border-brand-600 sm:py-2 sm:text-[0.9375rem]"
             >
               <option value="newest">Terbaru</option>
               <option value="oldest">Terlama</option>
@@ -245,7 +245,7 @@ export default function OrderList() {
           <div className="hidden overflow-x-auto rounded-2xl bg-white p-3 shadow-[0_2px_16px_rgba(0,0,0,0.05)] lg:block">
             <table className="w-full text-left">
               <thead>
-                <tr className="bg-sidebar text-[15px] font-semibold lg:text-base">
+                <tr className="bg-sidebar text-[0.9375rem] font-semibold lg:text-base">
                   <th className="rounded-l-xl py-2 pl-9 pr-3">Kode Pesanan</th>
                   <th className="px-3 py-3">Pelanggan</th>
                   <th className="px-3 py-3">Tanggal Pemesanan</th>
@@ -283,13 +283,13 @@ export default function OrderList() {
             {rows.map((o) => (
               <li key={o.order_code} className={`rounded-2xl p-3.5 shadow-[0_2px_16px_rgba(0,0,0,0.05)] ${isUnseen(o) ? 'bg-brand-50' : 'bg-white'}`}>
                 <div className="mb-1.5 flex items-start justify-between gap-2">
-                  <p className={`flex min-w-0 items-center gap-2 text-[15px] ${isUnseen(o) ? 'font-bold' : 'font-semibold'}`}>
+                  <p className={`flex min-w-0 items-center gap-2 text-[0.9375rem] ${isUnseen(o) ? 'font-bold' : 'font-semibold'}`}>
                     {isUnseen(o) && <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-red-600" aria-label="Belum dibuka" />}
                     <span className="truncate">{o.order_code}</span>
                   </p>
                   <OrderStatusBadge status={o.status} />
                 </div>
-                <p className="text-[15px]">{o.customer_name}</p>
+                <p className="text-[0.9375rem]">{o.customer_name}</p>
                 <div className="mt-1 flex items-end justify-between gap-2">
                   <div className="text-sm text-neutral-600">
                     <p>{formatDateTime(o.created_at)}</p>

@@ -9,7 +9,7 @@ import { getPriceRange } from '../../utils/format'
 function ProductImage({ src, alt }) {
   const [failed, setFailed] = useState(false)
   return (
-    <div className="flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl bg-neutral-100 sm:aspect-square sm:w-[125px] sm:self-start">
+    <div className="flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl bg-neutral-100 sm:aspect-square sm:w-[7.8125rem] sm:self-start">
       {src && !failed ? (
         <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className="h-full w-full object-cover" />
       ) : (
@@ -29,8 +29,8 @@ export default function ProductCard({ product, onToggle, onDelete }) {
         <ProductImage src={product.image_url} alt={product.name} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-md font-semibold sm:text-lg">{product.name}</h2>
-          <p className="text-[13px] font-semibold text-brand-700 sm:text-base">{priceRange ?? 'Belum ada varian'}</p>
-          <p className="mt-0.5 flex items-center gap-1 text-[13px] text-neutral-600 sm:gap-1.5 sm:text-[15px]">
+          <p className="text-[0.8125rem] font-semibold text-brand-700 sm:text-base">{priceRange ?? 'Belum ada varian'}</p>
+          <p className="mt-0.5 flex items-center gap-1 text-[0.8125rem] text-neutral-600 sm:gap-1.5 sm:text-[0.9375rem]">
             <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             {variantCount} varian
           </p>
