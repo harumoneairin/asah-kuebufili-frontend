@@ -1,16 +1,58 @@
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { CartProvider } from './contexts/CartContext';
+import {
+    Header,
+    HeroSection,
+    ProductTicker,
+    FeaturedProducts,
+    LocationSections,
+    Footer,
+} from './components/customer';
+import { AllMenuPage } from './pages/AllMenuPage';
+
+// Untuk scroll ke paling atas tiap kali berpindah pages/routes
+function ScrollToTop() {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
+
+    return null;
+}
+
+function HomePage() {
+    return (
+        <>
+            <HeroSection />
+            <ProductTicker />
+            <FeaturedProducts />
+            <LocationSections />
+        </>
+    );
+}
+
 function App() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-800">
-          Kue Bu Fili Home Bakery
-        </h1>
-        <p className="text-gray-500 mt-2">
-          Frontend siap dikembangkan!
-        </p>
-      </div>
-    </div>
-  );
+    return (
+        <BrowserRouter>
+            <CartProvider>
+                <ScrollToTop />
+                <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
+                    <Header />
+
+                    <main className="flex-1">
+                        <Routes>
+                            <Route path="/" element={<HomePage />} />
+                            <Route path="/menu" element={<AllMenuPage />} />
+                        </Routes>
+                    </main>
+
+                    <Footer />
+                </div>
+            </CartProvider>
+        </BrowserRouter>
+    );
 }
 
 export default App;
