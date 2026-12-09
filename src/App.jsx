@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { StoreProvider } from './contexts/StoreContext';
-import { ProductProvider } from './contexts/ProductContext';
-import { CartProvider } from './contexts/CartContext';
+import { StoreProvider } from './customer/contexts/StoreContext';
+import { ProductProvider } from './customer/contexts/ProductContext';
+import { CartProvider } from './customer/contexts/CartContext';
 import {
     Header,
     HeroSection,
@@ -10,10 +10,10 @@ import {
     FeaturedProducts,
     LocationSections,
     Footer,
-} from './components/customer';
-import { AllMenuPage } from './pages/AllMenuPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { OrderStatusPage } from './pages/OrderStatusPage';
+} from './customer/components/customer';
+import { AllMenuPage } from './customer/pages/AllMenuPage';
+import { CheckoutPage } from './customer/pages/CheckoutPage';
+import { OrderStatusPage } from './customer/pages/OrderStatusPage';
 
 function ScrollToTop() {
     const { pathname } = useLocation();
