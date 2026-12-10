@@ -1,9 +1,9 @@
-import { useState } from 'react'
-import { Eye, EyeOff, Loader2, Lock, User } from 'lucide-react'
-import { Navigate, useNavigate } from 'react-router-dom'
-import { getErrorMessage } from '../../services/api'
-import { login } from '../../services/authService'
-import { getToken, setToken } from '../../utils/auth'
+import { useState } from 'react';
+import { Eye, EyeOff, Loader2, Lock, User } from 'lucide-react';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { getErrorMessage } from '../services/api';
+import { login } from '../services/authService';
+import { getToken, setToken } from '../utils/auth';
 
 function OrnamentPanel() {
   return (
@@ -56,7 +56,7 @@ export default function Login() {
     'w-full rounded-xl border border-neutral-200 bg-white py-3 pl-11 text-base outline-none transition-colors placeholder:text-neutral-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 disabled:bg-neutral-50 sm:py-3.5 lg:bg-neutral-50 lg:focus:bg-white'
 
   return (
-    <div className="min-h-screen bg-white lg:flex lg:items-center lg:justify-center lg:p-8">
+    <div className="admin-root min-h-screen bg-white lg:flex lg:items-center lg:justify-center lg:p-8">
       <div className="mx-auto w-full lg:grid lg:min-h-[40rem] lg:max-w-[67.5rem] lg:grid-cols-2 lg:overflow-hidden lg:rounded-3xl lg:bg-white lg:shadow-[0_24px_70px_-20px_rgba(95,49,23,0.35)]">
         <OrnamentPanel />
 

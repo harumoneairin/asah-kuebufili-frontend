@@ -64,8 +64,19 @@
     display: none;
   }
 
-  /* Tekstur kertas */
-  body::before {
+  .admin-root::selection {
+    background: var(--color-brand-100);
+    color: #171717;
+  }
+
+  .admin-root a:focus-visible,
+  .admin-root button:focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+
+  /* tekstur kertas hanya untuk halaman customer */
+  body:not(:has(.admin-root))::before {
     position: fixed;
     inset: 0;
     z-index: 100;

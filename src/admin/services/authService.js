@@ -1,4 +1,4 @@
-import api from './api'
+import api from './api';
 
 // POST /auth/login -> { token, expires_in }
 export async function login(username, password) {

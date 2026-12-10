@@ -1,14 +1,14 @@
-import { Loader2, Plus, Search } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
-import PageHeader from '../../admin/components/admin/PageHeader'
-import ProductCard from '../../admin/components/admin/ProductCard'
-import Button from '../../admin/components/ui/Button'
-import Card from '../../admin/components/ui/Card'
-import ConfirmDialog from '../../admin/components/ui/ConfirmDialog'
-import Toast from '../../admin/components/ui/Toast'
-import { getErrorMessage } from '../../services/api'
-import { deleteProduct, getAdminProducts, setProductAvailability } from '../../services/productService'
+import { Loader2, Plus, Search } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import PageHeader from '../components/PageHeader';
+import ProductCard from '../components/ProductCard';
+import Button from '../ui/Button';
+import Card from '../ui/Card';
+import ConfirmDialog from '../ui/ConfirmDialog';
+import Toast from '../ui/Toast';
+import { getErrorMessage } from '../services/api';
+import { deleteProduct, getAdminProducts, setProductAvailability } from '../services/productService';
 
 export default function ProductList() {
   const location = useLocation()

@@ -1,4 +1,4 @@
-import api from './api'
+import api from './api';
 
 // GET /admin/orders?status= -> daftar pesanan + unread_notification_count
 export async function getAdminOrders(params = {}) {

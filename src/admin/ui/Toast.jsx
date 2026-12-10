@@ -1,5 +1,5 @@
-import { AlertCircle, CheckCircle2, X } from 'lucide-react'
-import { useEffect } from 'react'
+import { AlertCircle, CheckCircle2, X } from 'lucide-react';
+import { useEffect } from 'react';
 
 // toast = { type: 'success' | 'error', message } atau null
 export default function Toast({ toast, onClose }) {

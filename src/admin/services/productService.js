@@ -1,4 +1,4 @@
-import api from './api'
+import api from './api';
 
 // Kontrak: API_CONTRACT.md bagian 5 (Produk)
 

@@ -1,9 +1,9 @@
-import { Image as ImageIcon, Layers } from 'lucide-react'
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import Button from '../ui/Button'
-import ToggleSwitch from '../ui/ToggleSwitch'
-import { getPriceRange } from '../../utils/format'
+import { Image as ImageIcon, Layers } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import Button from '../ui/Button';
+import ToggleSwitch from '../ui/ToggleSwitch';
+import { getPriceRange } from '../utils/format';
 
 // Foto produk; jika kosong atau gagal dimuat tampilkan placeholder
 function ProductImage({ src, alt }) {

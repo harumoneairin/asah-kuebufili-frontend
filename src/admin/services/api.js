@@ -1,6 +1,6 @@
-import axios from 'axios'
-import { clearToken, getToken } from '../utils/auth'
-import { mockAdapter } from './mockAdapter'
+import axios from 'axios';
+import { clearToken, getToken } from '../utils/auth';
+import { mockAdapter } from './mockAdapter';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api',

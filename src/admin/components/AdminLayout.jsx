@@ -1,9 +1,9 @@
-import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
-import { Navigate, Outlet } from 'react-router-dom'
-import { getToken } from '../../utils/auth'
-import NotificationBell from './NotificationBell'
-import Sidebar from './Sidebar'
+import { Menu, X } from 'lucide-react';
+import { useState } from 'react';
+import { Navigate, Outlet } from 'react-router-dom';
+import { getToken } from '../utils/auth';
+import NotificationBell from './NotificationBell';
+import Sidebar from './Sidebar';
 
 // Kerangka halaman admin. Hanya bisa dibuka jika sudah login.
 // Lonceng (dan tombol menu di HP) melayang di pojok kanan atas, tidak ikut scroll.

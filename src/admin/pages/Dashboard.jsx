@@ -1,12 +1,12 @@
-import { BarChart3, Banknote, Clock, ExternalLink, Loader2, PackageOpen, Store, Wallet, XCircle, CheckCircle2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import PageHeader from '../../admin/components/admin/PageHeader'
-import Button from '../../admin/components/ui/Button'
-import Card from '../../admin/components/ui/Card'
-import { getErrorMessage } from '../../services/api'
-import { getOrderSummary } from '../../services/orderService'
-import { getStoreSettings } from '../../services/storeService'
+import { BarChart3, Banknote, Clock, ExternalLink, Loader2, PackageOpen, Store, Wallet, XCircle, CheckCircle2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import PageHeader from '../components/PageHeader';
+import Button from '../ui/Button';
+import Card from '../ui/Card';
+import { getErrorMessage } from '../services/api';
+import { getOrderSummary } from '../services/orderService';
+import { getStoreSettings } from '../services/storeService';
 
 // URL Streamlit (Dashboard Analitik) diisi di .env -> VITE_ANALYTICS_URL
 const ANALYTICS_URL = import.meta.env.VITE_ANALYTICS_URL

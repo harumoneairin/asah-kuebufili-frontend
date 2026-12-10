@@ -2,14 +2,14 @@ import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Outlet, Navigate } from 'react-router-dom';
 
 // admin imports
-import AdminLayout from './admin/components/admin/AdminLayout';
-import Dashboard from './pages/admin/Dashboard';
-import OrderDetail from './pages/admin/OrderDetail';
-import OrderList from './pages/admin/OrderList';
-import Login from './pages/admin/Login';
-import ProductForm from './pages/admin/ProductForm';
-import ProductList from './pages/admin/ProductList';
-import StoreSettings from './pages/admin/StoreSettings';
+import AdminLayout from './admin/components/AdminLayout';
+import Dashboard from './admin/pages/Dashboard';
+import OrderDetail from './admin/pages/OrderDetail';
+import OrderList from './admin/pages/OrderList';
+import Login from './admin/pages/Login';
+import ProductForm from './admin/pages/ProductForm';
+import ProductList from './admin/pages/ProductList';
+import StoreSettings from './admin/pages/StoreSettings';
 
 // customer imports
 import { StoreProvider } from './customer/contexts/StoreContext';
@@ -73,7 +73,7 @@ function App() {
                         <PageTitleManager />
                         <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
                             <Routes>
-                                // route customer
+                                {/* ROUTE CUSTOMER */}
                                 <Route
                                 path="/"
                                 element={
@@ -91,7 +91,7 @@ function App() {
                                     <Route path="/orders/:orderCode" element={<OrderStatusPage />} />
                                 </Route>
 
-                                // route admin
+                                {/* ROUTE ADMIN */}
                                 <Route path="/admin/login" element={<Login />} />
                                     <Route path="/admin" element={<AdminLayout />}>
                                     <Route index element={<Dashboard />} />
@@ -103,7 +103,7 @@ function App() {
                                     <Route path="store-settings" element={<StoreSettings />} />
                                 </Route>
 
-                                // fallback
+                                {/* fallback */}
                                 <Route path="*" element={<Navigate to="/" replace />} />
                             </Routes>
                         </div>

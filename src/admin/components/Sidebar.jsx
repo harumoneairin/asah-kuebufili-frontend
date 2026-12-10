@@ -1,6 +1,6 @@
-import { Home, Inbox, LogOut, Package, SlidersHorizontal } from 'lucide-react'
-import { NavLink, useNavigate } from 'react-router-dom'
-import { clearToken } from '../../utils/auth'
+import { Home, Inbox, LogOut, Package, SlidersHorizontal } from 'lucide-react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { clearToken } from '../utils/auth';
 
 const NAV_ITEMS = [
   { to: '/admin', label: 'Dashboard', icon: Home, end: true },

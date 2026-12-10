@@ -1,4 +1,4 @@
-import api from './api'
+import api from './api';
 
 // GET /store/settings (publik)
 export async function getStoreSettings() {

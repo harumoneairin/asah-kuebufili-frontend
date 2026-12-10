@@ -1,5 +1,5 @@
-import { Loader2 } from 'lucide-react'
-import { useEffect } from 'react'
+import { Loader2 } from 'lucide-react';
+import { useEffect } from 'react';
 
 // Popup konfirmasi sederhana. tone: 'danger' (merah) atau 'success' (hijau) untuk tombol utama.
 export default function ConfirmDialog({

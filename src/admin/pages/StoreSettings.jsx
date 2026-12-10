@@ -1,15 +1,15 @@
-import { Download, Info, Loader2, QrCode } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import PageHeader from '../../admin/components/admin/PageHeader'
-import Card from '../../admin/components/ui/Card'
-import ConfirmDialog from '../../admin/components/ui/ConfirmDialog'
-import { Field, TextArea, TextInput } from '../../admin/components/ui/Field'
-import Toast from '../../admin/components/ui/Toast'
-import ToggleSwitch from '../../admin/components/ui/ToggleSwitch'
-import { getErrorMessage } from '../../services/api'
-import { getStoreSettings, updateStoreSettings, uploadQris } from '../../services/storeService'
-import { cleanWhatsapp, formatWhatsappDisplay, isValidWhatsapp } from '../../utils/phone'
-import { validateImageFile } from '../../utils/validation'
+import { Download, Info, Loader2, QrCode } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import PageHeader from '../components/PageHeader';
+import Card from '../ui/Card';
+import ConfirmDialog from '../ui/ConfirmDialog';
+import { Field, TextArea, TextInput } from '../ui/Field';
+import Toast from '../ui/Toast';
+import ToggleSwitch from '../ui/ToggleSwitch';
+import { getErrorMessage } from '../services/api';
+import { getStoreSettings, updateStoreSettings, uploadQris } from '../services/storeService';
+import { cleanWhatsapp, formatWhatsappDisplay, isValidWhatsapp } from '../utils/phone';
+import { validateImageFile } from '../utils/validation';
 
 // Ubah respons API (payment_info boleh null) menjadi nilai form
 function toForm(settings) {

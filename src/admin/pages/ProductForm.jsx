@@ -1,14 +1,14 @@
-import { Download, Image as ImageIcon, Loader2, Plus, Trash2 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import PageHeader from '../../admin/components/admin/PageHeader'
-import Button from '../../admin/components/ui/Button'
-import Card from '../../admin/components/ui/Card'
-import { Field, TextArea, TextInput } from '../../admin/components/ui/Field'
-import Toast from '../../admin/components/ui/Toast'
-import { getErrorMessage } from '../../services/api'
-import { createProduct, getAdminProducts, updateProduct } from '../../services/productService'
-import { validateImageFile } from '../../utils/validation'
+import { Download, Image as ImageIcon, Loader2, Plus, Trash2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import PageHeader from '../components/PageHeader';
+import Button from '../ui/Button';
+import Card from '../ui/Card';
+import { Field, TextArea, TextInput } from '../ui/Field';
+import Toast from '../ui/Toast';
+import { getErrorMessage } from '../services/api';
+import { createProduct, getAdminProducts, updateProduct } from '../services/productService';
+import { validateImageFile } from '../utils/validation';
 
 // Kolom varian: Rasa | Isi per Kotak | Harga per Kotak | tombol hapus
 const ROW_COLS = 'grid grid-cols-[minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(0,1.15fr)_1.75rem] gap-1.5 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)_2.5rem] sm:gap-3'

@@ -1,5 +1,5 @@
-import { ArrowLeft } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 // Judul halaman. Lonceng ada di AdminLayout (melayang), jadi beri ruang di kanan.
 // backTo = tampilkan panah kembali di kiri judul.

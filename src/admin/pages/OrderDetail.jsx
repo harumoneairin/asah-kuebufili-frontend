@@ -1,17 +1,17 @@
-import { FileText, Image as ImageIcon, Loader2, Phone, User, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import OrderStatusBadge from '../../admin/components/admin/OrderStatusBadge'
-import PageHeader from '../../admin/components/admin/PageHeader'
-import Button from '../../admin/components/ui/Button'
-import Card from '../../admin/components/ui/Card'
-import ConfirmDialog from '../../admin/components/ui/ConfirmDialog'
-import Toast from '../../admin/components/ui/Toast'
-import { getErrorMessage } from '../../services/api'
-import { getAdminOrderDetail, updateOrderStatus, uploadPaymentProof } from '../../services/orderService'
-import { formatDateTime, formatRupiah } from '../../utils/format'
-import { formatWhatsappDisplay } from '../../utils/phone'
-import { validateImageFile } from '../../utils/validation'
+import { FileText, Image as ImageIcon, Loader2, Phone, User, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import OrderStatusBadge from '../components/OrderStatusBadge';
+import PageHeader from '../components/PageHeader';
+import Button from '../ui/Button';
+import Card from '../ui/Card';
+import ConfirmDialog from '../ui/ConfirmDialog';
+import Toast from '../ui/Toast';
+import { getErrorMessage } from '../services/api';
+import { getAdminOrderDetail, updateOrderStatus, uploadPaymentProof } from '../services/orderService';
+import { formatDateTime, formatRupiah } from '../utils/format';
+import { formatWhatsappDisplay } from '../utils/phone';
+import { validateImageFile } from '../utils/validation';
 
 const PRIMARY_ACTION = {
   BELUM_DIBAYAR: { label: 'Unggah Bukti', variant: 'warning', kind: 'upload' },
