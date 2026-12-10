@@ -1,15 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Outlet, Navigate } from 'react-router-dom';
 
 // admin imports
-import AdminLayout from './admin/components/AdminLayout';
-import Dashboard from './admin/pages/Dashboard';
-import OrderDetail from './admin/pages/OrderDetail';
-import OrderList from './admin/pages/OrderList';
-import Login from './admin/pages/Login';
-import ProductForm from './admin/pages/ProductForm';
-import ProductList from './admin/pages/ProductList';
-import StoreSettings from './admin/pages/StoreSettings';
+const AdminLayout = lazy(() => import('./admin/components/AdminLayout'));
+const Dashboard = lazy(() => import('./admin/pages/Dashboard'));
+const OrderDetail = lazy(() => import('./admin/pages/OrderDetail'));
+const OrderList = lazy(() => import('./admin/pages/OrderList'));
+const Login = lazy(() => import('./admin/pages/Login'));
+const ProductForm = lazy(() => import('./admin/pages/ProductForm'));
+const ProductList = lazy(() => import('./admin/pages/ProductList'));
+const StoreSettings = lazy(() => import('./admin/pages/StoreSettings'));
 
 // customer imports
 import { StoreProvider } from './customer/contexts/StoreContext';
@@ -23,9 +23,18 @@ import {
     LocationSections,
     Footer,
 } from './customer/components/customer';
-import { AllMenuPage } from './customer/pages/AllMenuPage';
-import { CheckoutPage } from './customer/pages/CheckoutPage';
-import { OrderStatusPage } from './customer/pages/OrderStatusPage';
+
+const AllMenuPage = lazy(() =>
+    import('./customer/pages/AllMenuPage').then((m) => ({ default: m.AllMenuPage }))
+);
+
+const CheckoutPage = lazy(() => 
+    import('./customer/pages/CheckoutPage').then((m) => ({ default: m.CheckoutPage}))
+);
+
+const OrderStatusPage = lazy(() =>
+    import('./customer/pages/OrderStatusPage').then((m)=> ({ default: m.OrderStatusPage})) 
+);
 
 function PageTitleManager() {
     const location = useLocation();
@@ -72,40 +81,42 @@ function App() {
                         <ScrollToTop />
                         <PageTitleManager />
                         <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
-                            <Routes>
-                                {/* ROUTE CUSTOMER */}
-                                <Route
-                                path="/"
-                                element={
-                                    <>
-                                        <Header />
-                                        <main className='flex-1'><Outlet /></main>
-                                        <Footer />
-                                    </>
-                                    }
-                                >
-                                    <Route path="/" element={<HomePage />} />
-                                    <Route path="/menu" element={<AllMenuPage />} />
-                                    <Route path="/checkout" element={<CheckoutPage />} />
-                                    <Route path="/orders" element={<OrderStatusPage />} />
-                                    <Route path="/orders/:orderCode" element={<OrderStatusPage />} />
-                                </Route>
+                            <Suspense>
+                                <Routes>
+                                    {/* ROUTE CUSTOMER */}
+                                    <Route
+                                    path="/"
+                                    element={
+                                        <>
+                                            <Header />
+                                            <main className='flex-1'><Outlet /></main>
+                                            <Footer />
+                                        </>
+                                        }
+                                    >
+                                        <Route path="/" element={<HomePage />} />
+                                        <Route path="/menu" element={<AllMenuPage />} />
+                                        <Route path="/checkout" element={<CheckoutPage />} />
+                                        <Route path="/orders" element={<OrderStatusPage />} />
+                                        <Route path="/orders/:orderCode" element={<OrderStatusPage />} />
+                                    </Route>
 
-                                {/* ROUTE ADMIN */}
-                                <Route path="/admin/login" element={<Login />} />
-                                    <Route path="/admin" element={<AdminLayout />}>
-                                    <Route index element={<Dashboard />} />
-                                    <Route path="orders" element={<OrderList />} />
-                                    <Route path="orders/:code" element={<OrderDetail />} />
-                                    <Route path="products" element={<ProductList />} />
-                                    <Route path="products/new" element={<ProductForm />} />
-                                    <Route path="products/:id/edit" element={<ProductForm />} />
-                                    <Route path="store-settings" element={<StoreSettings />} />
-                                </Route>
+                                    {/* ROUTE ADMIN */}
+                                    <Route path="/admin/login" element={<Login />} />
+                                        <Route path="/admin" element={<AdminLayout />}>
+                                        <Route index element={<Dashboard />} />
+                                        <Route path="orders" element={<OrderList />} />
+                                        <Route path="orders/:code" element={<OrderDetail />} />
+                                        <Route path="products" element={<ProductList />} />
+                                        <Route path="products/new" element={<ProductForm />} />
+                                        <Route path="products/:id/edit" element={<ProductForm />} />
+                                        <Route path="store-settings" element={<StoreSettings />} />
+                                    </Route>
 
-                                {/* fallback */}
-                                <Route path="*" element={<Navigate to="/" replace />} />
-                            </Routes>
+                                    {/* fallback */}
+                                    <Route path="*" element={<Navigate to="/" replace />} />
+                                </Routes>
+                            </Suspense>
                         </div>
                     </CartProvider>
                 </ProductProvider>
