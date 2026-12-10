@@ -86,3 +86,17 @@ Pastikan logika tampilan mengikuti aturan dari kontrak API berikut:
 * Jangan melakukan *push* langsung ke branch `main`.
 * Buat branch baru untuk setiap fitur/halaman yang dikerjakan (contoh: `feat/katalog-produk`, `feat/keranjang`, `feat/admin-dashboard`).
 * Buat **Pull Request** jika fitur sudah selesai dan siap digabungkan.
+
+---
+
+## 🧭 Halaman Admin (progress)
+
+| Route | Halaman | Status |
+|---|---|---|
+| `/admin/login` | Login Admin | Versi dasar (belum sesuai mockup) |
+| `/admin` | Dashboard | ✅ Selesai (mock) |
+| `/admin/orders` | Daftar & Detail Pesanan | ✅ Daftar & detail selesai (mock) |
+| `/admin/products`, `/new`, `/:id/edit` | Daftar Produk & Detail Produk | ✅ Selesai (mock) |
+| `/admin/store-settings` | Pengaturan Toko | ✅ Selesai |
+
+Komponen bersama: `components/admin/` (AdminLayout, Sidebar, NotificationBell, PageHeader) dan `components/ui/` (Card, Field, ToggleSwitch, Toast). Token JWT disimpan di `localStorage` (`utils/auth.js`) dan otomatis dikirim oleh `services/api.js`.

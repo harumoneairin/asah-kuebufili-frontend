@@ -1,5 +1,17 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, Outlet, Navigate } from 'react-router-dom';
+
+// admin imports
+import AdminLayout from './admin/components/admin/AdminLayout';
+import Dashboard from './pages/admin/Dashboard';
+import OrderDetail from './pages/admin/OrderDetail';
+import OrderList from './pages/admin/OrderList';
+import Login from './pages/admin/Login';
+import ProductForm from './pages/admin/ProductForm';
+import ProductList from './pages/admin/ProductList';
+import StoreSettings from './pages/admin/StoreSettings';
+
+// customer imports
 import { StoreProvider } from './customer/contexts/StoreContext';
 import { ProductProvider } from './customer/contexts/ProductContext';
 import { CartProvider } from './customer/contexts/CartContext';
@@ -15,6 +27,21 @@ import { AllMenuPage } from './customer/pages/AllMenuPage';
 import { CheckoutPage } from './customer/pages/CheckoutPage';
 import { OrderStatusPage } from './customer/pages/OrderStatusPage';
 
+function PageTitleManager() {
+    const location = useLocation();
+
+    useEffect(() => {
+        if (location.pathname.startsWith('/admin')) {
+            document.title = "Admin Kue Bu Fili";
+        } else {
+            document.title = "Kue Bu Fili · Pisang Bolen & Roti Rumahan Surabaya";
+        }
+    }, [location.pathname]);
+
+    return null;
+}
+
+// Auto-scroll to topmost page every routes changes occurs
 function ScrollToTop() {
     const { pathname } = useLocation();
 
@@ -36,11 +63,6 @@ function HomePage() {
     );
 }
 
-/**
- * Routing khusus sisi Pembeli (Customer-Facing).
- * Catatan integrasi tim: Rute /admin/* sengaja tidak dibuat di sini karena menjadi
- * tanggung jawab anggota tim yang mengerjakan halaman Admin.
- */
 function App() {
     return (
         <BrowserRouter>
@@ -48,20 +70,42 @@ function App() {
                 <ProductProvider>
                     <CartProvider>
                         <ScrollToTop />
+                        <PageTitleManager />
                         <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
-                            <Header />
-
-                            <main className="flex-1">
-                                <Routes>
+                            <Routes>
+                                // route customer
+                                <Route
+                                path="/"
+                                element={
+                                    <>
+                                        <Header />
+                                        <main className='flex-1'><Outlet /></main>
+                                        <Footer />
+                                    </>
+                                    }
+                                >
                                     <Route path="/" element={<HomePage />} />
                                     <Route path="/menu" element={<AllMenuPage />} />
                                     <Route path="/checkout" element={<CheckoutPage />} />
                                     <Route path="/orders" element={<OrderStatusPage />} />
                                     <Route path="/orders/:orderCode" element={<OrderStatusPage />} />
-                                </Routes>
-                            </main>
+                                </Route>
 
-                            <Footer />
+                                // route admin
+                                <Route path="/admin/login" element={<Login />} />
+                                    <Route path="/admin" element={<AdminLayout />}>
+                                    <Route index element={<Dashboard />} />
+                                    <Route path="orders" element={<OrderList />} />
+                                    <Route path="orders/:code" element={<OrderDetail />} />
+                                    <Route path="products" element={<ProductList />} />
+                                    <Route path="products/new" element={<ProductForm />} />
+                                    <Route path="products/:id/edit" element={<ProductForm />} />
+                                    <Route path="store-settings" element={<StoreSettings />} />
+                                </Route>
+
+                                // fallback
+                                <Route path="*" element={<Navigate to="/" replace />} />
+                            </Routes>
                         </div>
                     </CartProvider>
                 </ProductProvider>
