@@ -24,6 +24,7 @@ import {
     Footer,
 } from './customer/components/customer';
 
+// conver named export to default export in order to use code-splitting
 const AllMenuPage = lazy(() =>
     import('./customer/pages/AllMenuPage').then((m) => ({ default: m.AllMenuPage }))
 );
@@ -81,7 +82,7 @@ function App() {
                         <ScrollToTop />
                         <PageTitleManager />
                         <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
-                            <Suspense>
+                            <Suspense fallback={<div className='p-8 text-center text-sm opacity-60'>Memuat...</div>}>
                                 <Routes>
                                     {/* ROUTE CUSTOMER */}
                                     <Route
