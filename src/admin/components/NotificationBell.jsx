@@ -77,7 +77,7 @@ export default function NotificationBell({ onOpen }) {
         aria-label={count > 0 ? `Notifikasi, ${count} pesanan baru` : 'Notifikasi'}
         aria-haspopup="true"
         aria-expanded={open}
-        className="relative flex h-[2.625rem] w-[2.625rem] items-center justify-center rounded-xl bg-white text-neutral-800 shadow-[0_1px_6px_rgba(0,0,0,0.14)] transition-colors hover:bg-brand-50 lg:h-12 lg:w-12"
+        className="cursor-pointer relative flex h-[2.625rem] w-[2.625rem] items-center justify-center rounded-xl bg-white text-neutral-800 shadow-[0_1px_6px_rgba(0,0,0,0.14)] transition-colors hover:bg-brand-50 lg:h-12 lg:w-12"
       >
         <Bell className="h-[1.125rem] w-[1.125rem] lg:h-5 lg:w-5" />
         {count > 0 && (

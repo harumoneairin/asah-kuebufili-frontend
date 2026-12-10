@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { FaWhatsapp, FaTiktok } from 'react-icons/fa';
 import { FiInstagram } from 'react-icons/fi';
 import { ArrowUpRight } from 'lucide-react';
-import logoUrl from '../../assets/kue-bu-fili-logo.png';
-import { STORE } from '../../utils/format';
-import { useStore } from '../../contexts/StoreContext';
+import logoUrl from '../assets/kue-bu-fili-logo.png';
+import { STORE } from '../utils/format';
+import { useStore } from '../contexts/StoreContext';
 
 export function Footer() {
     const { whatsappUrl } = useStore();
@@ -38,7 +38,7 @@ export function Footer() {
                                 className="h-[88%] w-[88%] object-contain"
                             />
                         </span>
-                        <div>
+                        <div className='cursor-default'>
                             <p className="font-display-wonky text-3xl font-semibold">Kue Bu Fili</p>
                             <p className="mt-3 max-w-[300px] leading-7 text-ink/70">
                                 Kue bolen, roti boy, roti cokelat, donat, cake bolu, dan aneka kue
@@ -48,7 +48,7 @@ export function Footer() {
                     </div>
 
                     <div className="lg:col-span-3">
-                        <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-ink/55">
+                        <p className="cursor-default text-[0.68rem] font-bold uppercase tracking-[0.2em] text-ink/55">
                             Jelajahi
                         </p>
                         <div className="mt-4 flex flex-col gap-3 text-sm font-semibold">
@@ -74,7 +74,7 @@ export function Footer() {
                     </div>
 
                     <div className="lg:col-span-3">
-                        <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-ink/55">
+                        <p className="cursor-default text-[0.68rem] font-bold uppercase tracking-[0.2em] text-ink/55">
                             Sosial Media
                         </p>
                         <div className="mt-5 flex gap-3">

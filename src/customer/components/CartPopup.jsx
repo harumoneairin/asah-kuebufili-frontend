@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Plus, Minus, X, UtensilsCrossed } from 'lucide-react';
-import { formatRupiah } from '../../utils/format';
+import { formatRupiah } from '../utils/format';
 
 export default function CartPopup({
     product,
@@ -64,7 +64,7 @@ export default function CartPopup({
             onClick={onClose}
         >
             <div
-                className="animate-rise relative flex max-h-[92vh] w-full max-w-[34rem] flex-col overflow-hidden rounded-t-[22px] border-[1.5px] border-ink bg-cream sm:rounded-[14px]"
+                className="animate-rise relative flex max-h-[92vh] w-full max-w-[34rem] flex-col overflow-hidden rounded-t-[22px] bg-cream sm:rounded-[14px]"
                 onClick={(e) => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
@@ -76,7 +76,7 @@ export default function CartPopup({
                         <img
                             src={product.image_url}
                             alt=""
-                            className="h-full min-h-[8rem] w-full border-r-[1.5px] border-ink bg-sand object-cover"
+                            className="h-full min-h-[8rem] w-full bg-sand object-cover"
                         />
                     ) : (
                         <span className="grid h-full min-h-[8rem] w-full place-items-center border-r-[1.5px] border-ink bg-sand text-ink/30">
@@ -184,7 +184,7 @@ export default function CartPopup({
                             </span>
                         </div>
 
-                        <div className="flex items-center rounded-full border-[1.5px] border-ink">
+                        <div className="flex items-center rounded-full border-[0.5px] border-ink">
                             <button
                                 type="button"
                                 onClick={() => setBoxes((prev) => Math.max(1, prev - 1))}

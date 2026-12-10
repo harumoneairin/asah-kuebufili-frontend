@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ShoppingBag, Menu, Search, X, ArrowUpRight } from 'lucide-react';
-import logoUrl from '../../assets/kue-bu-fili-logo.png';
-import { useCart } from '../../contexts/CartContext';
-import { useStore } from '../../contexts/StoreContext';
-import { STORE } from '../../utils/format';
+import logoUrl from '../assets/kue-bu-fili-logo.png';
+import { useCart } from '../contexts/CartContext';
+import { useStore } from '../contexts/StoreContext';
+import { STORE } from '../utils/format';
 import ListCartPopup from './ListCartPopup';
 import SearchHeader from './SearchHeader';
 
@@ -31,7 +31,7 @@ export function Header() {
                     role="status"
                     className="bg-ink px-5 py-2 text-center text-xs font-semibold text-cream sm:px-8"
                 >
-                    <span className="mr-2 inline-block h-2 w-2 rounded-full bg-butter" aria-hidden="true" />
+                    <span className="mr-2 inline-block h-2 w-2 rounded-full bg-red-600" aria-hidden="true" />
                     {closedMessage}
                 </div>
             )}
@@ -46,7 +46,7 @@ export function Header() {
                     <img
                         src={logoUrl}
                         alt=""
-                        className="h-14 w-14 shrink-0 object-contain transition-transform duration-300 group-hover:-rotate-6"
+                        className="h-14 w-14 shrink-0 object-contain"
                     />
                     <span className="hidden leading-none min-[440px]:block">
                         <span className="font-display-wonky block whitespace-nowrap text-[1.35rem] font-semibold">

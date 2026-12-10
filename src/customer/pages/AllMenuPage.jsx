@@ -5,7 +5,7 @@ import { useProducts } from '../contexts/ProductContext';
 import { useCart } from '../contexts/CartContext';
 import { getProducts } from '../services/productService';
 import { formatRupiah } from '../utils/format';
-import CartPopup from '../components/customer/CartPopup';
+import CartPopup from '../components/CartPopup';
 
 function AllMenuCatalog({ initialSearch, onSyncUrlSearch }) {
     const {
@@ -87,7 +87,7 @@ function AllMenuCatalog({ initialSearch, onSyncUrlSearch }) {
                 </Link>
 
                 <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-                    <h1 className="font-display text-5xl font-semibold leading-[0.92] tracking-[-0.045em] sm:text-7xl lg:col-span-8 lg:text-[6.5rem]">
+                    <h1 className="font-display text-4xl font-semibold leading-[0.92] tracking-[-0.045em] sm:text-7xl lg:col-span-8 lg:text-[6.5rem]">
                         Seluruh Menu
                     </h1>
                     <p className="max-w-sm text-ink/60 lg:col-span-4 lg:pb-3">

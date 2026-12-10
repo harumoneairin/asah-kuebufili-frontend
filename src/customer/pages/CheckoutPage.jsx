@@ -30,7 +30,7 @@ const inputClass = (hasError) =>
     }`;
 
 export function CheckoutPage() {
-    const navigate = useNavigate();
+    const navigate = useNavigate()
     const { cart, totalBoxCount, totalPcsCount, totalPrice, clearCart } = useCart();
     const { isStoreOpen, closedMessage, pickupNote } = useStore();
 
@@ -90,7 +90,7 @@ export function CheckoutPage() {
                 </Link>
 
                 <div className="mt-10 grid cursor-default gap-8 lg:grid-cols-12 lg:items-end">
-                    <h1 className="font-display text-5xl font-semibold leading-[0.92] tracking-[-0.045em] sm:text-7xl lg:col-span-8 lg:text-[6.5rem]">
+                    <h1 className="font-display text-4xl font-semibold leading-[0.92] tracking-[-0.045em] sm:text-7xl lg:col-span-8 lg:text-[6.5rem]">
                         Checkout Pesanan
                     </h1>
                     <p className="max-w-sm text-ink/60 lg:col-span-4 lg:pb-3">
@@ -214,7 +214,7 @@ export function CheckoutPage() {
                                     placeholder="Contoh: diambil jam 10 pagi, atau ucapan di kotak."
                                     className={`${inputClass(false)} resize-none`}
                                 />
-                                <p className="mt-2 text-right text-xs tabular-nums text-ink/40">
+                                <p className="cursor-default mt-2 text-right text-xs tabular-nums text-ink/40">
                                     {form.notes.length}/{NOTES_MAX}
                                 </p>
                             </div>

@@ -8,7 +8,6 @@ import {
     Upload,
     Loader2,
     RefreshCw,
-    XCircle,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import {
@@ -579,8 +578,8 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
 
                 {/* Tombol Hubungi Penjual (utama setelah unggah bukti, opsional di status lain) */}
                 <div className="rounded-[14px] border-[1.5px] border-ink bg-white p-6">
-                    <h2 className="font-display text-xl font-semibold">Butuh Bantuan / Konfirmasi?</h2>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink/60">
+                    <h2 className="cursor-default font-display text-xl font-semibold">Butuh Bantuan / Konfirmasi?</h2>
+                    <p className="cursor-default mt-1.5 text-xs leading-relaxed text-ink/60">
                         {order.status === 'MENUNGGU_KONFIRMASI'
                             ? 'Bukti bayar sudah masuk. Kamu juga bisa mengirim konfirmasi langsung ke WhatsApp penjual.'
                             : 'Hubungi admin Kue Bu Fili langsung melalui WhatsApp dengan menyertakan kode pesananmu.'}
@@ -601,18 +600,18 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                 {/* Pembatalan oleh pembeli — hanya diizinkan saat BELUM_DIBAYAR */}
                 {order.status === 'BELUM_DIBAYAR' && (
                     <div className="rounded-[14px] border-[1.5px] border-ink/20 bg-cream p-5">
+                        <p className='cursor-default font-display text-xl font-semibold'>Salah pesan / Ganti pesanan?</p>
                         {!confirmingCancel ? (
                             <button
                                 type="button"
                                 onClick={() => setConfirmingCancel(true)}
-                                className="inline-flex cursor-pointer items-center gap-2 text-xs font-bold text-red-700 hover:underline"
+                                className="btn-primary-red mt-4 w-full inline-flex cursor-pointer items-center gap-2 text-xs font-bold"
                             >
-                                <XCircle className="h-4 w-4" />
                                 Batalkan Pesanan Ini
                             </button>
                         ) : (
                             <div>
-                                <p className="text-xs font-semibold text-ink/80">
+                                <p className="text-xs my-3 font-semibold text-ink/80">
                                     Yakin ingin membatalkan pesanan{' '}
                                     <strong>{order.order_code}</strong>? Tindakan ini tidak dapat
                                     dikembalikan.
@@ -622,7 +621,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                                         type="button"
                                         onClick={handleCancelOrder}
                                         disabled={isCancelling}
-                                        className="cursor-pointer rounded-full border-[1.5px] border-red-800 bg-red-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-red-800 disabled:opacity-60"
+                                        className="btn-primary-red w-full cursor-pointer px-4 py-2 text-xs disabled:opacity-60"
                                     >
                                         {isCancelling ? 'Membatalkan…' : 'Ya, Batalkan'}
                                     </button>
@@ -630,7 +629,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                                         type="button"
                                         onClick={() => setConfirmingCancel(false)}
                                         disabled={isCancelling}
-                                        className="cursor-pointer rounded-full border-[1.5px] border-ink/25 px-4 py-2 text-xs font-bold text-ink/75 hover:border-ink"
+                                        className="cursor-pointer w-full rounded-full border-[1.5px] border-ink/25 px-4 py-2 text-xs font-bold text-ink/75 hover:border-ink"
                                     >
                                         Kembali
                                     </button>
@@ -679,7 +678,7 @@ export function OrderStatusPage() {
                 </Link>
 
                 <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-                    <h1 className="font-display text-5xl font-semibold leading-[0.92] tracking-[-0.045em] sm:text-7xl lg:col-span-8 lg:text-[6rem]">
+                    <h1 className="font-display text-4xl font-semibold leading-[0.92] tracking-[-0.045em] sm:text-7xl lg:col-span-8 lg:text-[6rem]">
                         Nota &amp; Status Pesanan
                     </h1>
                     <p className="max-w-sm text-ink/60 lg:col-span-4 lg:pb-2">

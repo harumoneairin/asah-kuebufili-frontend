@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import roughMockup from '../../assets/rough-mockup.png';
-import trayPhoto from '../../assets/empat.jpg';
-import { STORE, formatRupiah, getCatalogFacts } from '../../utils/format';
+import roughMockup from '../assets/rough-mockup.png';
+import trayPhoto from '../assets/empat.jpg';
+import { STORE, formatRupiah, getCatalogFacts } from '../utils/format';
 import { GoogleMapsIcon, Scribble } from './icons';
-import { useProducts } from '../../contexts/ProductContext';
-import { useStore } from '../../contexts/StoreContext';
+import { useProducts } from '../contexts/ProductContext';
+import { useStore } from '../contexts/StoreContext';
 
 export function HeroSection() {
     const { products, isLoading } = useProducts();
@@ -35,7 +35,7 @@ export function HeroSection() {
                 <div className="relative z-10 lg:col-span-7 lg:pr-6">
                     {!isStoreOpen && (
                         <div className="mb-4 inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-sand px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em]">
-                            <span className="h-2 w-2 rounded-full bg-red-700" aria-hidden="true" />
+                            <span className="h-2 w-2 rounded-full bg-red-600" aria-hidden="true" />
                             Toko sedang tutup sementara
                         </div>
                     )}

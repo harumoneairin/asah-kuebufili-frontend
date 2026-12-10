@@ -11,9 +11,9 @@ import {
 } from 'lucide-react';
 import { FaWhatsapp, FaTiktok } from 'react-icons/fa';
 import { FiInstagram } from 'react-icons/fi';
-import { useProducts } from '../../contexts/ProductContext';
-import { useStore } from '../../contexts/StoreContext';
-import { STORE, formatRupiah, getMinPrice } from '../../utils/format';
+import { useProducts } from '../contexts/ProductContext';
+import { useStore } from '../contexts/StoreContext';
+import { STORE, formatRupiah, getMinPrice } from '../utils/format';
 
 const QUICK_SUGGESTIONS = ['bolen', 'menu', 'cek pesanan', 'lokasi', 'whatsapp'];
 

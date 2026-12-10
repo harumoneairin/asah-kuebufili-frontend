@@ -22,7 +22,7 @@ import {
     FeaturedProducts,
     LocationSections,
     Footer,
-} from './customer/components/customer';
+} from './customer/components';
 
 // conver named export to default export in order to use code-splitting
 const AllMenuPage = lazy(() =>

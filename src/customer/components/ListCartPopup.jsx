@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Minus, Trash2, X, UtensilsCrossed } from 'lucide-react';
-import { useCart } from '../../contexts/CartContext';
-import { formatRupiah } from '../../utils/format';
+import { useCart } from '../contexts/CartContext';
+import { formatRupiah } from '../utils/format';
 
 export default function ListCartPopup({
     isOpen = false,
@@ -69,7 +69,7 @@ export default function ListCartPopup({
                         {cart.length === 0 ? (
                             <div className="py-10 text-center">
                                 <p className="font-display text-xl font-medium text-ink/70">
-                                    Kosong nih.
+                                    Kosong.
                                 </p>
                                 <p className="mt-1.5 text-xs text-ink/45">Pilih menu dulu yuk!</p>
                                 <Link

@@ -119,6 +119,7 @@
   }
 
   .btn-primary,
+  .btn-primary-red,
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -143,12 +144,29 @@
     border: 1.5px solid var(--color-ink);
   }
 
+  .btn-primary-red {
+    color: white;
+    background: #b91c1c;
+    border: 1.5px solid #991b1b;
+  }
+
   .btn-primary:hover:not(:disabled) {
     transform: translate(-2px, -2px);
     box-shadow: 3px 3px 0 var(--color-ink);
   }
 
+  .btn-primary-red:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    background: #991b1b;
+    box-shadow: 3px 3px 0 #7f1d1d;
+  }
+
   .btn-primary:active:not(:disabled) {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
+  .btn-primary-red:active:not(:disabled) {
     transform: translate(0, 0);
     box-shadow: none;
   }

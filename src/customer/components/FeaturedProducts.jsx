@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Plus, UtensilsCrossed, RefreshCw } from 'lucide-react';
-import { useProducts } from '../../contexts/ProductContext';
-import { useCart } from '../../contexts/CartContext';
-import { formatRupiah, getMinPrice } from '../../utils/format';
+import { useProducts } from '../contexts/ProductContext';
+import { useCart } from '../contexts/CartContext';
+import { formatRupiah, getMinPrice } from '../utils/format';
 import CartPopup from './CartPopup';
 
 const LAYOUT = [

@@ -1,4 +1,4 @@
-import { useProducts } from '../../contexts/ProductContext';
+import { useProducts } from '../contexts/ProductContext';
 import { BakeStar } from './icons';
 
 const FALLBACK_NAMES = ['Bolen Pisang', 'Roti Boy', 'Roti Coklat', 'Donat', 'Cake Bolu'];
