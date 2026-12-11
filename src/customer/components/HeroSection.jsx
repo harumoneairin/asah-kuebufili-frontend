@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import roughMockup from '../assets/rough-mockup.png';
+import roughMockup from '../assets/rough-mockup.webp';
 import trayPhoto from '../assets/empat.jpg';
 import { STORE, formatRupiah, getCatalogFacts } from '../utils/format';
 import { GoogleMapsIcon, Scribble } from './icons';

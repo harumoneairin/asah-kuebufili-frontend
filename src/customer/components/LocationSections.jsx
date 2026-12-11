@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import gMapsLocation from '../assets/gmaps-location.jpg';
+import gMapsLocation from '../assets/gmaps-location.webp';
 import { STORE } from '../utils/format';
 import { useStore } from '../contexts/StoreContext';
 import { GoogleMapsIcon } from './icons';
