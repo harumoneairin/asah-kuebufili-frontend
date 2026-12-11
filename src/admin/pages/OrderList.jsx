@@ -1,15 +1,22 @@
-import { CalendarDays, ChevronDown, Loader2, Search } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import OrderStatusBadge from '../components/OrderStatusBadge';
-import PageHeader from '../components/PageHeader';
-import Button from '../ui/Button';
-import Card from '../ui/Card';
-import { getErrorMessage } from '../services/api';
-import { getAdminOrders } from '../services/orderService';
-import { formatDateTime, formatRupiah, toWibDateKey } from '../utils/format';
+import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Loader2, Search } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import OrderStatusBadge from '../components/OrderStatusBadge'
+import PageHeader from '../components/PageHeader'
+import Button from '../ui/Button'
+import Card from '../ui/Card'
+import { getErrorMessage } from '../services/api'
+import { getAdminOrders } from '../services/orderService'
+import { formatDateTime, formatRupiah, toWibDateKey } from '../utils/format'
 
 const PAGE_SIZE = 12
+
+function getPageItems(current, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+  if (current <= 3) return [1, 2, 3, 4, 'gap-end', total]
+  if (current >= total - 2) return [1, 'gap-start', total - 3, total - 2, total - 1, total]
+  return [1, 'gap-start', current - 1, current, current + 1, 'gap-end', total]
+}
 
 const FILTERS = [
   { value: '', label: 'Semua' },
@@ -61,6 +68,7 @@ export default function OrderList() {
   const [dateTo, setDateTo] = useState('')
   const [sort, setSort] = useState('newest')
   const [page, setPage] = useState(1)
+  const [jumpTo, setJumpTo] = useState('')
 
   // Ambil semua pesanan sekali; filter, cari, urut, dan halaman dikerjakan di FE (kontrak belum punya parameter tsb)
   useEffect(() => {
@@ -121,6 +129,15 @@ export default function OrderList() {
   const goToPage = (next) => {
     setPage(next)
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  // Ketik nomor halaman lalu Enter / klik Pergi; angka di luar rentang dibatasi ke halaman pertama/terakhir
+  const submitJump = (e) => {
+    e.preventDefault()
+    const n = parseInt(jumpTo, 10)
+    if (Number.isNaN(n)) return
+    goToPage(Math.min(Math.max(n, 1), pageCount))
+    setJumpTo('')
   }
 
   const resetFilters = () => {
@@ -302,11 +319,50 @@ export default function OrderList() {
           </ul>
 
           {pageCount > 1 && (
-            <nav className="mt-5 flex items-center justify-between gap-3" aria-label="Halaman">
-              <Button variant="neutral" size="sm" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)}>Sebelumnya</Button>
-              <span className="text-sm text-neutral-600 sm:text-base">Halaman {currentPage} dari {pageCount}</span>
-              <Button variant="neutral" size="sm" disabled={currentPage === pageCount} onClick={() => goToPage(currentPage + 1)}>Berikutnya</Button>
+            <div className="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-6">
+            <nav className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" aria-label="Halaman">
+              <Button variant="neutral" size="sm" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} aria-label="Halaman sebelumnya">
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Sebelumnya</span>
+              </Button>
+              {getPageItems(currentPage, pageCount).map((item) =>
+                typeof item === 'number' ? (
+                  <Button
+                    key={item}
+                    variant={item === currentPage ? 'primary' : 'neutral'}
+                    size="sm"
+                    className="min-w-9"
+                    onClick={() => goToPage(item)}
+                    aria-label={`Halaman ${item}`}
+                    aria-current={item === currentPage ? 'page' : undefined}
+                  >
+                    {item}
+                  </Button>
+                ) : (
+                  <span key={item} className="px-1 text-neutral-500" aria-hidden="true">…</span>
+                ),
+              )}
+              <Button variant="neutral" size="sm" disabled={currentPage === pageCount} onClick={() => goToPage(currentPage + 1)} aria-label="Halaman berikutnya">
+                <span className="hidden sm:inline">Berikutnya</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
             </nav>
+            <form onSubmit={submitJump} noValidate className="flex items-center gap-2 text-sm text-neutral-600 sm:text-base">
+              <label htmlFor="jump-page">Ke halaman</label>
+              <input
+                id="jump-page"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={pageCount}
+                value={jumpTo}
+                onChange={(e) => setJumpTo(e.target.value)}
+                placeholder={`1-${pageCount}`}
+                className="w-20 rounded-xl border border-neutral-200 bg-white px-3 py-1.5 text-center text-sm outline-none transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 sm:py-2 sm:text-[0.9375rem]"
+              />
+              <Button type="submit" variant="neutral" size="sm">Terapkan</Button>
+            </form>
+            </div>
           )}
         </>
       )}
