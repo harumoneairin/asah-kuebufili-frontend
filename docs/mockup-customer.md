@@ -40,7 +40,8 @@ Menampilkan daftar produk yang sudah dipilih. Pembeli dapat menambah atau mengur
 
 ## 5. FORM CHECKOUT & PEMESANAN
 
-<img src="./images/checkout.png" alt="Form Checkout" width="600">
+<img src="https://drive.google.com/thumbnail?id=1zaVNBtVuHn6mXt7czOLN4SINgBNQ2KS-&sz=w1600
+" alt="Form Checkout" width="600">
 
 Halaman pengisian data pembeli berupa nama, nomor WhatsApp, dan catatan tambahan sebelum pesanan dibuat.
 
@@ -50,7 +51,7 @@ Halaman pengisian data pembeli berupa nama, nomor WhatsApp, dan catatan tambahan
 
 ### a. Belum Dibayar
 
-<img src="./images/nota-belum-dibayar.png" alt="Nota Belum Dibayar" width="600">
+<img src="https://drive.google.com/thumbnail?id=1MCs6PdXlVqnakllAt3Z_Ln8O0-fbAq05&sz=w1600" alt="Nota Belum Dibayar" width="600">
 
 Menampilkan kode pesanan unik (`KBF-YYMMDD-XXXX`), rincian pesanan, informasi pembayaran (rekening/QRIS), catatan pengambilan, tombol **Unggah Bukti Bayar**, dan tombol **Batalkan Pesanan**.
 
@@ -58,6 +59,6 @@ Menampilkan kode pesanan unik (`KBF-YYMMDD-XXXX`), rincian pesanan, informasi pe
 
 ### b. Menunggu Konfirmasi
 
-<img src="./images/nota-menunggu-konfirmasi.png" alt="Nota Menunggu Konfirmasi" width="600">
+<img src="https://drive.google.com/thumbnail?id=1Jkq-ZFLU0wJac5eRtVYRyM647mzrGKV6&sz=w1600" alt="Nota Menunggu Konfirmasi" width="600">
 
 Menampilkan status setelah bukti bayar diunggah. Tombol batal tidak lagi tersedia dan pembeli dapat menekan **Hubungi Penjual** untuk mengirim pesan template ke WhatsApp admin.
