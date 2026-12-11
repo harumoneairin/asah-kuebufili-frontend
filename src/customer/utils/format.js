@@ -29,13 +29,13 @@ export const ORDER_STATUS_META = {
         label: 'Menunggu Konfirmasi',
         badgeClass: 'bg-sand text-ink border-ink',
         description:
-            'Bukti pembayaran sudah diterima dan sedang diperiksa oleh penjual.',
+            'Bukti pembayaran sudah diterima dan sedang dicek oleh penjual.',
     },
     LUNAS: {
         label: 'Lunas',
         badgeClass: 'bg-emerald-100 text-emerald-950 border-emerald-900',
         description:
-            'Pembayaran telah dikonfirmasi lunas. Pesananmu segera masuk antrean produksi.',
+            'Pembayaran telah dikonfirmasi. Pesananmu sudah masuk antrean produksi.',
     },
     DIPROSES: {
         label: 'Sedang Diproses',
@@ -49,7 +49,7 @@ export const ORDER_STATUS_META = {
     },
     DIBATALKAN: {
         label: 'Dibatalkan',
-        badgeClass: 'bg-red-100 text-red-900 border-red-800',
+        badgeClass: 'bg-red-200 text-red-900 border-red-800',
         description: 'Pesanan ini telah dibatalkan.',
     },
 };
@@ -127,27 +127,121 @@ export function formatDateTimeId(isoString) {
 }
 
 const RECENT_ORDERS_KEY = 'kuebufili_recent_orders';
+const MAX_RECENT_ORDERS = 5;
 
-export function getRecentOrderCodes() {
+// Status pesanan yang boleh dihapus dari riwayat browser lokal
+// (pesanan dengan status MENUNGGU_KONFIRMASI, LUNAS, dan DIPROSES dianggap masih berjalan)
+export const DELETABLE_ORDER_STATUSES = ['BELUM_DIBAYAR', 'SELESAI', 'DIBATALKAN'];
+
+export function isOrderHistoryDeletable(status) {
+    return Boolean(status) && DELETABLE_ORDER_STATUSES.includes(status);
+}
+
+function normalizeStoredOrderEntry(entry) {
+    if (typeof entry === 'string' && ORDER_CODE_REGEX.test(entry)) {
+        return { code: entry.toUpperCase(), status: null };
+    }
+    if (
+        entry &&
+        typeof entry === 'object' &&
+        typeof entry.code === 'string' &&
+        ORDER_CODE_REGEX.test(entry.code)
+    ) {
+        const status =
+            typeof entry.status === 'string' && entry.status in ORDER_STATUS_META
+                ? entry.status
+                : null;
+        return { code: entry.code.toUpperCase(), status };
+    }
+    return null;
+}
+
+export function getRecentOrders() {
     try {
         const raw = localStorage.getItem(RECENT_ORDERS_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed)
-            ? parsed.filter((code) => typeof code === 'string' && ORDER_CODE_REGEX.test(code))
-            : [];
+        if (!Array.isArray(parsed)) return [];
+
+        const seen = new Set();
+        const normalized = [];
+        for (const item of parsed) {
+            const entry = normalizeStoredOrderEntry(item);
+            if (entry && !seen.has(entry.code)) {
+                seen.add(entry.code);
+                normalized.push(entry);
+            }
+        }
+        return normalized;
     } catch {
         return [];
     }
 }
 
-export function saveRecentOrderCode(orderCode) {
-    if (!orderCode || !ORDER_CODE_REGEX.test(orderCode)) return;
+export function getRecentOrderCodes() {
+    return getRecentOrders().map((entry) => entry.code);
+}
+
+export function saveRecentOrderCode(orderCode, status = null) {
+    if (!orderCode || !ORDER_CODE_REGEX.test(orderCode)) return getRecentOrders();
     try {
         const upper = orderCode.toUpperCase();
-        const existing = getRecentOrderCodes().filter((c) => c !== upper);
-        const updated = [upper, ...existing].slice(0, 5);
+        const validStatus =
+            typeof status === 'string' && status in ORDER_STATUS_META ? status : null;
+        const existing = getRecentOrders();
+        const previous = existing.find((item) => item.code === upper);
+        const nextEntry = {
+            code: upper,
+            status: validStatus ?? previous?.status ?? null,
+        };
+        const filtered = existing.filter((item) => item.code !== upper);
+        const updated = [nextEntry, ...filtered].slice(0, MAX_RECENT_ORDERS);
         localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify(updated));
+        return updated;
     } catch {
         // Abaikan jika storage penuh / private mode
+        return getRecentOrders();
+    }
+}
+
+export function updateRecentOrderStatus(orderCode, status) {
+    if (!orderCode || !ORDER_CODE_REGEX.test(orderCode)) return getRecentOrders();
+    if (typeof status !== 'string' || !(status in ORDER_STATUS_META)) {
+        return getRecentOrders();
+    }
+    try {
+        const upper = orderCode.toUpperCase();
+        const existing = getRecentOrders();
+        if (!existing.some((item) => item.code === upper)) {
+            return existing;
+        }
+        const updated = existing.map((item) =>
+            item.code === upper ? { ...item, status } : item,
+        );
+        localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify(updated));
+        return updated;
+    } catch {
+        return getRecentOrders();
+    }
+}
+
+export function removeRecentOrderCode(orderCode) {
+    if (!orderCode) return getRecentOrders();
+    try {
+        const upper = String(orderCode).trim().toUpperCase();
+        const existing = getRecentOrders();
+        const target = existing.find((item) => item.code === upper);
+        if (!target) return existing;
+        if (target.status && !isOrderHistoryDeletable(target.status)) {
+            return existing;
+        }
+        const updated = existing.filter((item) => item.code !== upper);
+        if (updated.length === 0) {
+            localStorage.removeItem(RECENT_ORDERS_KEY);
+        } else {
+            localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify(updated));
+        }
+        return updated;
+    } catch {
+        return getRecentOrders();
     }
 }

@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
+import { FaWhatsapp } from 'react-icons/fa';
+import { useStore } from '../contexts/StoreContext';
 import {
     ArrowLeft,
     Search,
@@ -8,14 +10,14 @@ import {
     Upload,
     Loader2,
     RefreshCw,
+    Trash2,
+    X,
 } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
 import {
     getOrderByCode,
     uploadPaymentProof,
     cancelOrder,
 } from '../services/orderService';
-import { useStore } from '../contexts/StoreContext';
 import {
     formatRupiah,
     formatDateTimeId,
@@ -24,11 +26,125 @@ import {
     ORDER_STATUS_META,
     MAX_UPLOAD_BYTES,
     ALLOWED_IMAGE_TYPES,
-    getRecentOrderCodes,
+    getRecentOrders,
     saveRecentOrderCode,
+    updateRecentOrderStatus,
+    removeRecentOrderCode,
+    isOrderHistoryDeletable,
 } from '../utils/format';
 
-function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
+const STATUS_DOT_CLASS = {
+    BELUM_DIBAYAR: 'bg-amber-400',
+    MENUNGGU_KONFIRMASI: 'bg-sky-500',
+    LUNAS: 'bg-emerald-500',
+    DIPROSES: 'bg-orange-500',
+    SELESAI: 'bg-emerald-600',
+    DIBATALKAN: 'bg-red-500',
+};
+
+function DeleteHistoryDialog({ target, onConfirm, onCancel }) {
+    useEffect(() => {
+        if (!target) return undefined;
+
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') onCancel();
+        };
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown);
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [target, onCancel]);
+
+    if (!target) return null;
+
+    const statusMeta = target.status ? ORDER_STATUS_META[target.status] : null;
+
+    return (
+        <div
+            className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 p-0 sm:items-center sm:p-6"
+            onClick={onCancel}
+        >
+            <div
+                className="animate-rise relative flex w-full max-w-[27rem] flex-col overflow-hidden rounded-t-[22px] border-[1.5px] border-ink bg-cream text-ink sm:rounded-[14px]"
+                onClick={(e) => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="delete-order-history-title"
+            >
+                <div className="p-5 sm:p-6">
+                    <div className="flex items-start justify-between gap-4">
+                        <div>
+                            <h2
+                                id="delete-order-history-title"
+                                className="font-display mt-1.5 cursor-default text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl"
+                            >
+                                Hapus dari riwayat?
+                            </h2>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={onCancel}
+                            className="-mr-1.5 -mt-1 grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full text-ink/60 transition-colors hover:bg-ink/5 hover:text-ink"
+                            aria-label="Tutup konfirmasi hapus riwayat"
+                        >
+                            <X className="h-5 w-5" />
+                        </button>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-ink/20 bg-white px-4 py-3">
+                        <span className="cursor-default font-display-wonky text-xl font-semibold">
+                            {target.code}
+                        </span>
+                        {statusMeta && (
+                            <span
+                                className={`cursor-default inline-flex items-center rounded-full border-[1.5px] px-3 py-0.5 text-[0.68rem] font-bold uppercase tracking-[0.14em] ${statusMeta.badgeClass}`}
+                            >
+                                {statusMeta.label}
+                            </span>
+                        )}
+                    </div>
+
+                    <p className="mt-3.5 text-xs leading-relaxed text-ink/70 sm:text-sm">
+                        Riwayat pesanan akan terhapus di browser perangkatmu, 
+                        sementara histori pesanan akan tetap ada di toko kami, 
+                        dan kamu masih bisa cek kapan saja dengan memasukkan kode pesanan.
+                    </p>
+                </div>
+
+                <div className="flex flex-col-reverse gap-2.5 border-t-[1.5px] border-ink bg-white p-4 sm:flex-row sm:justify-end sm:px-6">
+                    <button
+                        type="button"
+                        onClick={onCancel}
+                        className="btn-ghost min-h-11 px-5 py-2.5 text-sm"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        type="button"
+                        onClick={onConfirm}
+                        className="btn-primary-red min-h-11 px-5 py-2.5 text-sm"
+                    >
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                        Ya, Hapus
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+function OrderReceiptDetail({
+    orderCode,
+    initialOrder,
+    justCreated,
+    onSyncOrder,
+    onStatusChange,
+}) {
     const { pickupNote, paymentInfo, sellerWhatsapp, whatsappUrl: defaultWaUrl } = useStore();
 
     const [order, setOrder] = useState(
@@ -52,7 +168,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
 
     useEffect(() => {
         if (!ORDER_CODE_REGEX.test(orderCode)) {
-            return;
+            return undefined;
         }
 
         let cancelled = false;
@@ -66,7 +182,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                 const data = await getOrderByCode(orderCode);
                 if (!cancelled) {
                     setOrder(data);
-                    saveRecentOrderCode(data.order_code);
+                    onSyncOrder(data.order_code, data.status);
                 }
             } catch (err) {
                 if (!cancelled && !silent) {
@@ -83,7 +199,11 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
         // Jika datang langsung dari CheckoutPage, kita sudah punya data awal;
         // jika dibuka ulang via URL, ambil dari GET /orders/:order_code.
         if (initialOrder?.order_code?.toUpperCase() === orderCode.toUpperCase()) {
-            saveRecentOrderCode(initialOrder.order_code);
+            Promise.resolve().then(() => {
+                if (!cancelled) {
+                    onSyncOrder(initialOrder.order_code, initialOrder.status);
+                }
+            });
         } else {
             loadOrder(false);
         }
@@ -91,7 +211,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
         return () => {
             cancelled = true;
         };
-    }, [orderCode, initialOrder]);
+    }, [orderCode, initialOrder, onSyncOrder]);
 
     const handleRefresh = async () => {
         setIsLoading(true);
@@ -100,7 +220,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
         try {
             const data = await getOrderByCode(orderCode);
             setOrder(data);
-            saveRecentOrderCode(data.order_code);
+            onSyncOrder(data.order_code, data.status);
         } catch (err) {
             const apiMessage = err?.response?.data?.error?.message;
             setFetchError(apiMessage || 'Gagal memuat ulang status pesanan.');
@@ -161,6 +281,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                 status: result.status,
                 has_payment_proof: result.has_payment_proof ?? true,
             }));
+            onStatusChange(order.order_code, result.status);
             if (result.whatsapp_url) {
                 setSellerWaRedirect(result.whatsapp_url);
             }
@@ -187,6 +308,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                 ...prev,
                 status: result.status,
             }));
+            onStatusChange(order.order_code, result.status);
             setConfirmingCancel(false);
         } catch (err) {
             const apiMessage = err?.response?.data?.error?.message;
@@ -276,7 +398,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                     <div className="receipt-edge bg-white text-ink">
                         <div className="flex flex-wrap items-start justify-between gap-4 px-6 pb-5 pt-6 sm:px-8">
                             <div>
-                                <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-ink/45">
+                                <p className="cursor-default text-[0.68rem] font-bold uppercase tracking-[0.2em] text-ink/45">
                                     Kode Pesanan
                                 </p>
                                 <div className="mt-1.5 flex items-center gap-2.5">
@@ -307,7 +429,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
 
                             <div className="flex items-center gap-2">
                                 <span
-                                    className={`inline-flex items-center rounded-full border-[1.5px] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] ${statusMeta.badgeClass}`}
+                                    className={`cursor-default inline-flex items-center rounded-full border-[1.5px] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] ${statusMeta.badgeClass}`}
                                 >
                                     {statusMeta.label}
                                 </span>
@@ -361,7 +483,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
 
                         {/* Rincian item (menampilkan kotak dan pcs sesuai kontrak) */}
                         <div className="px-6 py-4 sm:px-8">
-                            <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-ink/45">
+                            <p className="cursor-default text-[0.68rem] font-bold uppercase tracking-[0.18em] text-ink/45">
                                 Rincian Kue ({totalBoxes} kotak · {totalPcs} pcs)
                             </p>
                             <ul className="mt-3 divide-y divide-dashed divide-ink/15">
@@ -400,7 +522,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                         <div className="px-6 pb-8 sm:px-8">
                             <div className="border-t-2 border-dashed border-ink/20 pt-4">
                                 <div className="flex items-baseline gap-2">
-                                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
+                                    <span className="cursor-default text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
                                         Total Pembayaran
                                     </span>
                                     <span className="leader" />
@@ -446,7 +568,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                 {/* Panel Rekening / QRIS + Unggah Bukti (hanya saat BELUM_DIBAYAR) */}
                 {order.status === 'BELUM_DIBAYAR' && (
                     <>
-                        <div className="rounded-[14px] border-[1.5px] border-ink bg-white p-6">
+                        <div className="rounded-[14px] border-[1px] border-ink bg-white p-6">
                             <h2 className="font-display text-2xl font-semibold">
                                 Tujuan Pembayaran
                             </h2>
@@ -578,8 +700,10 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
 
                 {/* Tombol Hubungi Penjual (utama setelah unggah bukti, opsional di status lain) */}
                 <div className="rounded-[14px] border-[1.5px] border-ink bg-white p-6">
-                    <h2 className="cursor-default font-display text-xl font-semibold">Butuh Bantuan / Konfirmasi?</h2>
-                    <p className="cursor-default mt-1.5 text-xs leading-relaxed text-ink/60">
+                    <h2 className="font-display cursor-default text-xl font-semibold">
+                        Butuh Bantuan / Konfirmasi?
+                    </h2>
+                    <p className="mt-1.5 cursor-default text-xs leading-relaxed text-ink/60">
                         {order.status === 'MENUNGGU_KONFIRMASI'
                             ? 'Bukti bayar sudah masuk. Kamu juga bisa mengirim konfirmasi langsung ke WhatsApp penjual.'
                             : 'Hubungi admin Kue Bu Fili langsung melalui WhatsApp dengan menyertakan kode pesananmu.'}
@@ -600,18 +724,20 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                 {/* Pembatalan oleh pembeli — hanya diizinkan saat BELUM_DIBAYAR */}
                 {order.status === 'BELUM_DIBAYAR' && (
                     <div className="rounded-[14px] border-[1.5px] border-ink/20 bg-cream p-5">
-                        <p className='cursor-default font-display text-xl font-semibold'>Salah pesan / Ganti pesanan?</p>
+                        <p className="font-display cursor-default text-xl font-semibold">
+                            Salah pesan / Ganti pesanan?
+                        </p>
                         {!confirmingCancel ? (
                             <button
                                 type="button"
                                 onClick={() => setConfirmingCancel(true)}
-                                className="btn-primary-red mt-4 w-full inline-flex cursor-pointer items-center gap-2 text-xs font-bold"
+                                className="btn-primary-red mt-4 inline-flex w-full cursor-pointer items-center gap-2 text-xs font-bold"
                             >
                                 Batalkan Pesanan Ini
                             </button>
                         ) : (
                             <div>
-                                <p className="text-xs my-3 font-semibold text-ink/80">
+                                <p className="my-3 text-xs font-semibold text-ink/80">
                                     Yakin ingin membatalkan pesanan{' '}
                                     <strong>{order.order_code}</strong>? Tindakan ini tidak dapat
                                     dikembalikan.
@@ -629,7 +755,7 @@ function OrderReceiptDetail({ orderCode, initialOrder, justCreated }) {
                                         type="button"
                                         onClick={() => setConfirmingCancel(false)}
                                         disabled={isCancelling}
-                                        className="cursor-pointer w-full rounded-full border-[1.5px] border-ink/25 px-4 py-2 text-xs font-bold text-ink/75 hover:border-ink"
+                                        className="w-full cursor-pointer rounded-full border-[1.5px] border-ink/25 px-4 py-2 text-xs font-bold text-ink/75 hover:border-ink"
                                     >
                                         Kembali
                                     </button>
@@ -651,7 +777,91 @@ export function OrderStatusPage() {
     const [codeInput, setCodeInput] = useState(paramCode ? paramCode.toUpperCase() : '');
     const [inputError, setInputError] = useState('');
 
-    const recentCodes = getRecentOrderCodes();
+    const [recentOrders, setRecentOrders] = useState(() => getRecentOrders());
+    const [verifiedCodes, setVerifiedCodes] = useState(() => new Set());
+    const [deleteTarget, setDeleteTarget] = useState(null);
+
+    const inFlightRef = useRef(new Set());
+    const completedRef = useRef(new Set());
+
+    const handleSyncOrder = useCallback((code, status = null) => {
+        if (!code || !ORDER_CODE_REGEX.test(code)) return;
+        const upper = code.toUpperCase();
+        const updated = saveRecentOrderCode(upper, status);
+        setRecentOrders(updated);
+        if (status) {
+            completedRef.current.add(upper);
+            setVerifiedCodes((prev) => {
+                if (prev.has(upper)) return prev;
+                const next = new Set(prev);
+                next.add(upper);
+                return next;
+            });
+        }
+    }, []);
+
+    const handleStatusChange = useCallback((code, nextStatus) => {
+        if (!code || !nextStatus) return;
+        const upper = code.toUpperCase();
+        const updated = updateRecentOrderStatus(upper, nextStatus);
+        setRecentOrders(updated);
+        completedRef.current.add(upper);
+        setVerifiedCodes((prev) => {
+            if (prev.has(upper)) return prev;
+            const next = new Set(prev);
+            next.add(upper);
+            return next;
+        });
+        setDeleteTarget((prev) =>
+            prev?.code === upper && !isOrderHistoryDeletable(nextStatus) ? null : prev,
+        );
+    }, []);
+
+    const codesKey = recentOrders.map((item) => item.code).join(',');
+
+    // Cek status terbaru untuk semua kode pesanan yang tersimpan di localStorage
+    // (dengan fallback ke status terakhir di localStorage jika gagal memuat).
+    useEffect(() => {
+        const inFlight = inFlightRef.current;
+        const completed = completedRef.current;
+        const codes = codesKey ? codesKey.split(',') : [];
+        const pendingCodes = codes.filter(
+            (code) => !completed.has(code) && !inFlight.has(code),
+        );
+
+        if (pendingCodes.length === 0) return undefined;
+
+        let cancelled = false;
+        pendingCodes.forEach((code) => inFlight.add(code));
+
+        pendingCodes.forEach((code) => {
+            getOrderByCode(code)
+                .then((data) => {
+                    if (cancelled || !data?.status) return;
+                    const updated = updateRecentOrderStatus(code, data.status);
+                    setRecentOrders(updated);
+                })
+                .catch(() => {
+                    // Fallback ke status terakhir yang tersimpan di localStorage
+                })
+                .finally(() => {
+                    if (cancelled) return;
+                    inFlight.delete(code);
+                    completed.add(code);
+                    setVerifiedCodes((prev) => {
+                        if (prev.has(code)) return prev;
+                        const next = new Set(prev);
+                        next.add(code);
+                        return next;
+                    });
+                });
+        });
+
+        return () => {
+            cancelled = true;
+            pendingCodes.forEach((code) => inFlight.delete(code));
+        };
+    }, [codesKey]);
 
     const handleLookupSubmit = (e) => {
         e.preventDefault();
@@ -664,6 +874,41 @@ export function OrderStatusPage() {
         }
         setInputError('');
         navigate(`/orders/${cleaned}`);
+    };
+
+    const handleCancelDelete = useCallback(() => {
+        setDeleteTarget(null);
+    }, []);
+
+    const handleConfirmDelete = () => {
+        if (!deleteTarget) return;
+        const targetEntry = recentOrders.find((item) => item.code === deleteTarget.code);
+        const currentStatus = targetEntry?.status ?? deleteTarget.status;
+
+        if (!verifiedCodes.has(deleteTarget.code) || !isOrderHistoryDeletable(currentStatus)) {
+            setDeleteTarget(null);
+            return;
+        }
+
+        const deletedCode = deleteTarget.code;
+        const updated = removeRecentOrderCode(deletedCode);
+        completedRef.current.delete(deletedCode);
+
+        setRecentOrders(updated);
+        setVerifiedCodes((prev) => {
+            if (!prev.has(deletedCode)) return prev;
+            const next = new Set(prev);
+            next.delete(deletedCode);
+            return next;
+        });
+        setDeleteTarget(null);
+
+        if (codeInput.trim().toUpperCase() === deletedCode) {
+            setCodeInput('');
+        }
+        if (paramCode && paramCode.toUpperCase() === deletedCode) {
+            navigate('/orders', { replace: true });
+        }
     };
 
     return (
@@ -718,27 +963,82 @@ export function OrderStatusPage() {
                     <p className="mt-2 text-xs font-semibold text-red-700">{inputError}</p>
                 )}
 
-                {recentCodes.length > 0 && (
+                {recentOrders.length > 0 && (
                     <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
                         <span className="font-bold uppercase tracking-[0.15em] text-ink/45">
                             Pesanan terakhir di perangkat ini:
                         </span>
-                        {recentCodes.map((code) => {
+                        {recentOrders.map(({ code, status }) => {
                             const isActive =
-                                paramCode && paramCode.toUpperCase() === code.toUpperCase();
+                                Boolean(paramCode) &&
+                                paramCode.toUpperCase() === code.toUpperCase();
+                            const isChecking = !verifiedCodes.has(code);
+                            const canDelete = !isChecking && isOrderHistoryDeletable(status);
+                            const statusMeta = status ? ORDER_STATUS_META[status] : null;
+                            const dotClass = status ? STATUS_DOT_CLASS[status] : null;
+                            const isInProgress =
+                                !isChecking && Boolean(status) && !isOrderHistoryDeletable(status);
+
+                            const deleteTooltip = isChecking
+                                ? 'Memeriksa status pesanan…'
+                                : canDelete
+                                  ? `Hapus ${code} dari riwayat perangkat ini`
+                                  : isInProgress
+                                    ? `Pesanan ${code} sedang berlangsung (${statusMeta?.label ?? status}) dan belum dapat dihapus`
+                                    : `Status pesanan ${code} belum dapat diverifikasi`;
+
                             return (
-                                <Link
+                                <div
                                     key={code}
-                                    to={`/orders/${code}`}
-                                    onClick={() => setCodeInput(code)}
-                                    className={`rounded-full border px-3 py-1 font-bold transition ${
+                                    className={`inline-flex items-center rounded-full border transition ${
                                         isActive
                                             ? 'border-ink bg-butter text-ink'
-                                            : 'border-ink/20 bg-white text-ink/70 hover:border-ink'
+                                            : 'border-ink/20 bg-white text-ink/75 hover:border-ink'
                                     }`}
                                 >
-                                    {code}
-                                </Link>
+                                    <Link
+                                        to={`/orders/${code}`}
+                                        onClick={() => setCodeInput(code)}
+                                        title={
+                                            statusMeta
+                                                ? `${code} · ${statusMeta.label}`
+                                                : code
+                                        }
+                                        className="inline-flex items-center gap-1.5 py-1.5 pl-3 pr-1.5 font-bold"
+                                    >
+                                        {dotClass && (
+                                            <span
+                                                aria-hidden="true"
+                                                className={`h-2 w-2 shrink-0 rounded-full border border-ink/35 ${dotClass}`}
+                                            />
+                                        )}
+                                        <span>{code}</span>
+                                    </Link>
+
+                                    <button
+                                        type="button"
+                                        disabled={!canDelete}
+                                        onClick={() =>
+                                            canDelete && setDeleteTarget({ code, status })
+                                        }
+                                        title={deleteTooltip}
+                                        aria-label={deleteTooltip}
+                                        className={`mr-1 grid h-6 w-6 shrink-0 place-items-center rounded-full transition ${
+                                            canDelete
+                                                ? 'cursor-pointer text-ink/60 hover:bg-red-600 hover:text-white'
+                                                : 'cursor-not-allowed text-ink/25'
+                                        }`}
+                                    >
+                                        {isChecking ? (
+                                            <Loader2
+                                                className="h-3 w-3 animate-spin"
+                                                aria-hidden="true"
+                                            />
+                                        ) : (
+                                            <Trash2 className="h-3 w-3" aria-hidden="true" />
+                                        )}
+                                    </button>
+                                </div>
                             );
                         })}
                     </div>
@@ -750,6 +1050,8 @@ export function OrderStatusPage() {
                         orderCode={paramCode}
                         initialOrder={location.state?.initialOrder ?? null}
                         justCreated={Boolean(location.state?.justCreated)}
+                        onSyncOrder={handleSyncOrder}
+                        onStatusChange={handleStatusChange}
                     />
                 ) : (
                     <div className="py-20 text-center text-ink/55">
@@ -763,6 +1065,12 @@ export function OrderStatusPage() {
                     </div>
                 )}
             </div>
+
+            <DeleteHistoryDialog
+                target={deleteTarget}
+                onConfirm={handleConfirmDelete}
+                onCancel={handleCancelDelete}
+            />
         </section>
     );
 }
