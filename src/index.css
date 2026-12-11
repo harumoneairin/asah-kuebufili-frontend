@@ -75,6 +75,13 @@
     outline-offset: 2px;
   }
 
+  /* Halaman admin tampil seperti zoom 80% di layar desktop; HP & halaman customer tidak berubah */
+  @media (min-width: 64rem) {
+    html:has(.admin-root) {
+      font-size: 80%;
+    }
+  }
+
   /* tekstur kertas hanya untuk halaman customer */
   body:not(:has(.admin-root))::before {
     position: fixed;
