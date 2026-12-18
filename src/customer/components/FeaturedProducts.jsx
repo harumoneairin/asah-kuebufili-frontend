@@ -74,13 +74,13 @@ function FeaturedCard({ product, index, onAdd }) {
                             <span className="mr-1.5 text-[0.68rem] uppercase tracking-[0.16em] text-ink/45">
                                 mulai
                             </span>
-                            <span className="bg-butter px-1.5 py-0.5">
+                            <span className="whitespace-nowrap bg-butter px-1.5 py-0.5">
                                 {formatRupiah(getMinPrice(product))}
                             </span>
                         </span>
                         <span className="text-ink/45">
                             {flavorCount > 1 ? `${flavorCount} pilihan rasa` : firstVariant.flavor} ·{' '}
-                            <strong>{firstVariant.pcs_per_box} pcs/box</strong>
+                            <strong className="whitespace-nowrap">{firstVariant.pcs_per_box} pcs/box</strong>
                         </span>
                     </p>
                 )}
@@ -98,12 +98,12 @@ export function FeaturedProducts() {
     const [first, ...rest] = featuredProducts;
 
     return (
-        <section id="bakes" className="px-5 pb-24 pt-24 sm:px-8 lg:px-12 lg:pb-32 lg:pt-32">
+        <section id="bakes" className="px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-32">
             <div className="mx-auto max-w-[1280px]">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <h2 className="font-display mt-5 text-5xl font-semibold leading-[0.95] tracking-[-0.04em] sm:text-7xl">
-                            Menu <span className="font-display-wonky font-medium">terlaris</span> kami.
+                        <h2 className="font-display mt-3 text-4xl font-semibold leading-[0.95] tracking-[-0.04em] sm:mt-5 sm:text-7xl">
+                            Menu terlaris kami.
                         </h2>
                     </div>
                     <div className="lg:col-span-4 lg:col-start-9 lg:pb-2">

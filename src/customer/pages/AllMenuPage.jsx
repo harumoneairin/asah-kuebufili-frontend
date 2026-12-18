@@ -244,16 +244,18 @@ function AllMenuCatalog({ initialSearch, onSyncUrlSearch }) {
                                             {variants.map((variant) => (
                                                 <li
                                                     key={variant.id}
-                                                    className="flex items-baseline gap-2 text-[0.95rem]"
+                                                    className="flex items-baseline justify-between gap-2 text-sm sm:text-[0.95rem]"
                                                 >
-                                                    <span className="font-semibold">
-                                                        {variant.flavor}
-                                                    </span>
-                                                    <span className="text-sm text-ink/45">
-                                                        <strong>{variant.pcs_per_box}</strong> pcs
+                                                    <span className="min-w-0">
+                                                        <span className="font-semibold">
+                                                            {variant.flavor}
+                                                        </span>{' '}
+                                                        <span className="whitespace-nowrap text-xs text-ink/50 sm:text-sm sm:text-ink/45">
+                                                            · <strong>{variant.pcs_per_box}</strong> pcs
+                                                        </span>
                                                     </span>
                                                     <span className="leader" aria-hidden="true" />
-                                                    <span className="font-bold tabular-nums">
+                                                    <span className="shrink-0 whitespace-nowrap font-bold tabular-nums">
                                                         {formatRupiah(variant.price)}
                                                     </span>
                                                 </li>
