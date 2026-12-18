@@ -36,7 +36,7 @@ export function Header() {
                 </div>
             )}
 
-            <div className="mx-auto flex h-[78px] max-w-[1360px] items-center gap-6 px-5 sm:px-8 lg:px-12">
+            <div className="mx-auto flex h-[78px] max-w-[1360px] items-center gap-3 px-4 sm:gap-6 sm:px-8 lg:px-12">
                 <Link
                     to="/"
                     onClick={closeNav}
@@ -81,7 +81,7 @@ export function Header() {
                     )}
                 </nav>
 
-                <div className="ml-auto flex items-center gap-2.5 lg:ml-4">
+                <div className="ml-auto flex items-center gap-2 sm:gap-2.5 lg:ml-4">
                     <span className="relative inline-flex">
                         <button
                             type="button"

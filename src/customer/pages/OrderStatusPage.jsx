@@ -97,7 +97,7 @@ function DeleteHistoryDialog({ target, onConfirm, onCancel }) {
                     </div>
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-ink/20 bg-white px-4 py-3">
-                        <span className="cursor-default font-display-wonky text-xl font-semibold">
+                        <span className="font-display-wonky cursor-default whitespace-nowrap text-xl font-semibold">
                             {target.code}
                         </span>
                         {statusMeta && (
@@ -381,14 +381,14 @@ function OrderReceiptDetail({
             : defaultWaUrl);
 
     return (
-        <div className="animate-rise mt-10 grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+        <div className="animate-rise mt-3 grid gap-10 lg:grid-cols-12 lg:gap-x-12">
             {/* ---------- Kolom Kiri: Nota Pesanan ---------- */}
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
                 {justCreated && (
-                    <div className="mb-6 rounded-[10px] border-[1.5px] border-ink bg-butter/45 px-5 py-4 text-sm">
+                    <div className="mb-3 rounded-[10px] border-[1.5px] border-ink bg-butter/45 px-5 py-4 text-sm">
                         <p className="font-bold">Pesanan berhasil dibuat!</p>
                         <p className="mt-1 text-ink/75">
-                            Simpan kode pesanan <strong>{order.order_code}</strong> di bawah ini
+                            Simpan kode pesanan <strong className="whitespace-nowrap">{order.order_code}</strong> di bawah ini
                             untuk mengecek status dan mengunggah bukti pembayaran.
                         </p>
                     </div>
@@ -396,19 +396,19 @@ function OrderReceiptDetail({
 
                 <div className="drop-shadow-[0_22px_30px_rgb(32_29_24/0.14)]">
                     <div className="receipt-edge bg-white text-ink">
-                        <div className="flex flex-wrap items-start justify-between gap-4 px-6 pb-5 pt-6 sm:px-8">
-                            <div>
+                        <div className="flex flex-wrap items-start justify-between gap-4 px-4 pb-5 pt-6 sm:px-8">
+                            <div className="min-w-0">
                                 <p className="cursor-default text-[0.68rem] font-bold uppercase tracking-[0.2em] text-ink/45">
                                     Kode Pesanan
                                 </p>
-                                <div className="mt-1.5 flex items-center gap-2.5">
-                                    <span className="font-display-wonky text-2xl font-semibold sm:text-3xl">
+                                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                                    <span className="font-display-wonky whitespace-nowrap text-xl font-semibold min-[380px]:text-2xl sm:text-3xl">
                                         {order.order_code}
                                     </span>
                                     <button
                                         type="button"
                                         onClick={() => handleCopy(order.order_code, 'code')}
-                                        className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-ink/25 px-2.5 py-1 text-xs font-semibold text-ink/70 transition hover:border-ink hover:bg-butter"
+                                        className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-ink/25 px-2.5 py-1 text-xs font-semibold text-ink/70 transition hover:border-ink hover:bg-butter"
                                         aria-label="Salin kode pesanan"
                                     >
                                         {copiedField === 'code' ? (
@@ -429,14 +429,14 @@ function OrderReceiptDetail({
 
                             <div className="flex items-center gap-2">
                                 <span
-                                    className={`cursor-default inline-flex items-center rounded-full border-[1.5px] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] ${statusMeta.badgeClass}`}
+                                    className={`cursor-default inline-flex items-center rounded-full border-[1.5px] px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] sm:px-3.5 sm:text-xs sm:tracking-[0.14em] ${statusMeta.badgeClass}`}
                                 >
                                     {statusMeta.label}
                                 </span>
                                 <button
                                     type="button"
                                     onClick={handleRefresh}
-                                    className="grid h-8 w-8 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink/60 transition hover:border-ink hover:bg-sand"
+                                    className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink/60 transition hover:border-ink hover:bg-sand"
                                     title="Perbarui status pesanan"
                                     aria-label="Perbarui status pesanan"
                                 >
@@ -446,43 +446,43 @@ function OrderReceiptDetail({
                         </div>
 
                         {statusMeta.description && (
-                            <div className="mx-6 mb-5 rounded-[8px] bg-sand/60 px-4 py-3 text-xs leading-relaxed text-ink/75 sm:mx-8">
+                            <div className="mx-4 mb-5 rounded-[8px] bg-sand/60 px-4 py-3 text-xs leading-relaxed text-ink/75 sm:mx-8">
                                 {statusMeta.description}
                             </div>
                         )}
 
-                        <div className="mx-6 border-t-2 border-dashed border-ink/20 sm:mx-8" />
+                        <div className="mx-4 border-t-2 border-dashed border-ink/20 sm:mx-8" />
 
                         {/* Data pemesan */}
-                        <dl className="grid grid-cols-1 gap-3 px-6 py-4 text-sm sm:grid-cols-2 sm:px-8">
-                            <div>
+                        <dl className="grid grid-cols-1 gap-3 px-4 py-4 text-sm sm:grid-cols-2 sm:px-8">
+                            <div className="min-w-0">
                                 <dt className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-ink/45">
                                     Pemesan
                                 </dt>
-                                <dd className="mt-0.5 font-semibold">{order.customer_name}</dd>
+                                <dd className="mt-0.5 break-words font-semibold">{order.customer_name}</dd>
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <dt className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-ink/45">
                                     WhatsApp
                                 </dt>
-                                <dd className="mt-0.5 font-semibold tabular-nums">
+                                <dd className="mt-0.5 break-all font-semibold tabular-nums">
                                     {order.customer_wa}
                                 </dd>
                             </div>
                             {order.notes && (
-                                <div className="sm:col-span-2">
+                                <div className="min-w-0 sm:col-span-2">
                                     <dt className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-ink/45">
                                         Catatan Pembeli
                                     </dt>
-                                    <dd className="mt-0.5 text-ink/75">{order.notes}</dd>
+                                    <dd className="mt-0.5 break-words text-ink/75">{order.notes}</dd>
                                 </div>
                             )}
                         </dl>
 
-                        <div className="mx-6 border-t-2 border-dashed border-ink/20 sm:mx-8" />
+                        <div className="mx-4 border-t-2 border-dashed border-ink/20 sm:mx-8" />
 
                         {/* Rincian item (menampilkan kotak dan pcs sesuai kontrak) */}
-                        <div className="px-6 py-4 sm:px-8">
+                        <div className="px-4 py-4 sm:px-8">
                             <p className="cursor-default text-[0.68rem] font-bold uppercase tracking-[0.18em] text-ink/45">
                                 Rincian Kue ({totalBoxes} kotak · {totalPcs} pcs)
                             </p>
@@ -496,21 +496,29 @@ function OrderReceiptDetail({
                                             key={`${item.product_name}-${item.variant_name || idx}`}
                                             className="py-3.5"
                                         >
-                                            <div className="flex items-baseline justify-between gap-4">
-                                                <span className="font-bold">
+                                            <div className="flex items-baseline justify-between gap-3">
+                                                <span className="min-w-0 font-bold">
                                                     {item.product_name}
                                                 </span>
-                                                <span className="font-bold tabular-nums">
+                                                <span className="shrink-0 whitespace-nowrap font-bold tabular-nums">
                                                     {formatRupiah(item.subtotal)}
                                                 </span>
                                             </div>
-                                            <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2 text-xs text-ink/60">
+                                            <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-xs text-ink/60">
                                                 <span>
-                                                    {item.flavor} · {item.pcs_per_box} pcs/kotak
+                                                    {item.flavor} ·{' '}
+                                                    <span className="whitespace-nowrap">
+                                                        {item.pcs_per_box} pcs/kotak
+                                                    </span>
                                                 </span>
                                                 <span className="tabular-nums">
-                                                    {item.box_count} kotak ({pcsTotal} pcs) ×{' '}
-                                                    {formatRupiah(item.price)}
+                                                    <span className="whitespace-nowrap">
+                                                        {item.box_count} kotak ({pcsTotal} pcs)
+                                                    </span>{' '}
+                                                    ×{' '}
+                                                    <span className="whitespace-nowrap">
+                                                        {formatRupiah(item.price)}
+                                                    </span>
                                                 </span>
                                             </div>
                                         </li>
@@ -519,14 +527,14 @@ function OrderReceiptDetail({
                             </ul>
                         </div>
 
-                        <div className="px-6 pb-8 sm:px-8">
+                        <div className="px-4 pb-8 sm:px-8">
                             <div className="border-t-2 border-dashed border-ink/20 pt-4">
-                                <div className="flex items-baseline gap-2">
-                                    <span className="cursor-default text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
+                                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                                    <span className="shrink-0 cursor-default text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink/55 sm:text-xs sm:tracking-[0.16em]">
                                         Total Pembayaran
                                     </span>
-                                    <span className="leader" />
-                                    <span className="font-display text-3xl font-semibold tabular-nums">
+                                    <span className="leader hidden min-[400px]:block" aria-hidden="true" />
+                                    <span className="font-display shrink-0 whitespace-nowrap text-2xl font-semibold tabular-nums sm:text-3xl">
                                         {formatRupiah(order.total_amount)}
                                     </span>
                                 </div>
@@ -546,7 +554,7 @@ function OrderReceiptDetail({
             </div>
 
             {/* ---------- Kolom Kanan: Pembayaran, Unggah Bukti, Batal & Hubungi Penjual ---------- */}
-            <div className="space-y-6 lg:col-span-5">
+            <div className="min-w-0 space-y-6 lg:col-span-5">
                 {uploadMessage && (
                     <div
                         role="status"
@@ -583,8 +591,8 @@ function OrderReceiptDetail({
                                                 </p>
                                             )}
                                             {paymentInfo.account_number && (
-                                                <div className="mt-1 flex items-center justify-between gap-2">
-                                                    <span className="font-display text-xl font-semibold tabular-nums">
+                                                <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                                                    <span className="font-display min-w-0 break-all text-xl font-semibold tabular-nums">
                                                         {paymentInfo.account_number}
                                                     </span>
                                                     <button
@@ -595,7 +603,7 @@ function OrderReceiptDetail({
                                                                 'rekening',
                                                             )
                                                         }
-                                                        className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-ink/25 bg-white px-3 py-1 text-xs font-semibold hover:border-ink hover:bg-butter"
+                                                        className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-ink/25 bg-white px-3 py-1 text-xs font-semibold hover:border-ink hover:bg-butter"
                                                     >
                                                         {copiedField === 'rekening' ? (
                                                             <>
@@ -657,7 +665,7 @@ function OrderReceiptDetail({
                                 className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-[10px] border-2 border-dashed border-ink/30 bg-cream px-4 py-6 text-center transition hover:border-ink hover:bg-sand/45"
                             >
                                 <Upload className="h-6 w-6 text-ink/60" />
-                                <span className="mt-2 text-sm font-bold">
+                                <span className="mt-2 max-w-full break-all text-sm font-bold">
                                     {selectedFile ? selectedFile.name : 'Pilih foto bukti transfer'}
                                 </span>
                                 <span className="mt-1 text-xs text-ink/50">
@@ -912,7 +920,7 @@ export function OrderStatusPage() {
     };
 
     return (
-        <section className="px-5 pb-24 pt-10 sm:px-8 lg:px-12 lg:pt-14">
+        <section className="px-5 pb-24 pt-6 sm:px-8 lg:px-12 lg:pt-14">
             <div className="mx-auto max-w-[1280px]">
                 <Link
                     to="/menu"
@@ -922,7 +930,7 @@ export function OrderStatusPage() {
                     Kembali ke Menu
                 </Link>
 
-                <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+                <div className="mt-4 grid gap-4 lg:grid-cols-12 lg:items-end">
                     <h1 className="font-display text-4xl font-semibold leading-[0.92] tracking-[-0.045em] sm:text-7xl lg:col-span-8 lg:text-[6rem]">
                         Nota &amp; Status Pesanan
                     </h1>
@@ -935,7 +943,7 @@ export function OrderStatusPage() {
                 {/* Form pencarian kode pesanan */}
                 <form
                     onSubmit={handleLookupSubmit}
-                    className="mt-10 flex flex-col gap-3 border-y-[1.5px] border-ink py-6 sm:flex-row sm:items-center"
+                    className="mt-5 flex flex-col gap-3 border-y-[1.5px] border-ink py-6 sm:flex-row sm:items-center"
                 >
                     <div className="relative flex-1">
                         <Search
@@ -964,7 +972,7 @@ export function OrderStatusPage() {
                 )}
 
                 {recentOrders.length > 0 && (
-                    <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+                    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
                         <span className="font-bold uppercase tracking-[0.15em] text-ink/45">
                             Pesanan terakhir di perangkat ini:
                         </span>
@@ -1004,7 +1012,7 @@ export function OrderStatusPage() {
                                                 ? `${code} · ${statusMeta.label}`
                                                 : code
                                         }
-                                        className="inline-flex items-center gap-1.5 py-1.5 pl-3 pr-1.5 font-bold"
+                                        className="inline-flex items-center gap-1.5 whitespace-nowrap py-1.5 pl-3 pr-1.5 font-bold"
                                     >
                                         {dotClass && (
                                             <span

@@ -40,7 +40,7 @@ export function HeroSection() {
                         </div>
                     )}
 
-                    <h1 className="font-display mt-6 text-[clamp(3.6rem,9.2vw,8.4rem)] font-semibold leading-[0.86] tracking-[-0.045em]">
+                    <h1 className="font-display mt-6 text-[clamp(3rem,9.2vw,8.4rem)] font-semibold leading-[0.86] tracking-[-0.045em]">
                         <span className="block">Toko Kue</span>
                         <span className="relative mt-1 inline-block pl-[0.01em]">
                             <span className="font-display-wonky font-medium">Bu Fili.</span>
@@ -66,24 +66,24 @@ export function HeroSection() {
                     </div>
 
                     {/* Fakta kecil — dihitung langsung dari data produk Supabase */}
-                    <dl className="mt-14 grid max-w-[34rem] grid-cols-3 border-y border-ink/15 text-sm">
-                        <div className="py-4 pr-4">
-                            <dt className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
+                    <dl className="mt-12 grid max-w-[34rem] grid-cols-3 border-y border-ink/15 text-sm sm:mt-14">
+                        <div className="flex flex-col justify-between py-3.5 pr-2.5 sm:py-4 sm:pr-4">
+                            <dt className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ink/45 sm:text-[0.68rem] sm:tracking-[0.16em]">
                                 Jenis kue
                             </dt>
-                            <dd className="font-display mt-1 whitespace-nowrap text-2xl font-semibold sm:text-3xl">
+                            <dd className="font-display mt-1.5 whitespace-nowrap text-2xl font-semibold sm:text-3xl">
                                 {!isLoading && facts ? facts.productCount : '—'}
                             </dd>
                         </div>
-                        <div className="border-l border-ink/15 px-4 py-4">
-                            <dt className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
+                        <div className="flex flex-col justify-between border-l border-ink/15 px-2.5 py-3.5 sm:px-4 sm:py-4">
+                            <dt className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ink/45 sm:text-[0.68rem] sm:tracking-[0.16em]">
                                 Isi per kotak
                             </dt>
-                            <dd className="font-display mt-1 whitespace-nowrap text-2xl font-semibold sm:text-3xl">
+                            <dd className="font-display mt-1.5 whitespace-nowrap text-2xl font-semibold sm:text-3xl">
                                 {!isLoading && pcsRangeText ? (
                                     <>
                                         {pcsRangeText}
-                                        <span className="ml-1 font-sans text-sm font-semibold text-ink/50">
+                                        <span className="ml-1 font-sans text-xs font-semibold text-ink/50 sm:text-sm">
                                             pcs
                                         </span>
                                     </>
@@ -92,15 +92,15 @@ export function HeroSection() {
                                 )}
                             </dd>
                         </div>
-                        <div className="border-l border-ink/15 py-4 pl-4">
-                            <dt className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
+                        <div className="flex flex-col justify-between border-l border-ink/15 py-3.5 pl-2.5 sm:py-4 sm:pl-4">
+                            <dt className="text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ink/45 sm:text-[0.68rem] sm:tracking-[0.16em]">
                                 Mulai dari
                             </dt>
-                            <dd className="font-display mt-1 whitespace-nowrap text-2xl font-semibold sm:text-3xl">
+                            <dd className="font-display mt-1.5 whitespace-nowrap text-2xl font-semibold sm:text-3xl">
                                 {!isLoading && facts ? (
                                     <>
                                         {Math.round(facts.minPrice / 1000)}
-                                        <span className="font-sans text-sm font-semibold text-ink/50">
+                                        <span className="font-sans text-xs font-semibold text-ink/50 sm:text-sm">
                                             rb
                                         </span>
                                     </>
@@ -128,7 +128,7 @@ export function HeroSection() {
                         />
                     </div>
 
-                    <figure className="absolute -bottom-10 -left-4 w-[42%] -rotate-[7deg] bg-white p-2 pb-7 shadow-[0_18px_40px_-18px_rgb(32_29_24/0.55)] sm:-left-10">
+                    <figure className="absolute -bottom-8 -left-2 w-[42%] -rotate-[7deg] bg-white p-2 pb-6 shadow-[0_18px_40px_-18px_rgb(32_29_24/0.55)] sm:-bottom-10 sm:-left-10 sm:pb-7">
                         <img
                             src={trayPhoto}
                             alt="Bolen baru keluar dari oven di atas loyang"
@@ -139,13 +139,13 @@ export function HeroSection() {
                     {bolen && bolenTen && (
                         <Link
                             to="/menu"
-                            className="price-tag absolute -right-2 top-[14%] rotate-[6deg] bg-butter text-ink transition-transform duration-300 hover:rotate-[2deg] sm:-right-6"
+                            className="price-tag absolute -right-1 top-[14%] rotate-[6deg] bg-butter text-ink transition-transform duration-300 hover:rotate-[2deg] sm:-right-6"
                             aria-label={`${bolen.name} isi ${bolenTen.pcs_per_box}, ${formatRupiah(bolenTen.price)}`}
                         >
-                            <span className="block text-[0.62rem] font-bold uppercase tracking-[0.18em]">
+                            <span className="block whitespace-nowrap text-[0.6rem] font-bold uppercase tracking-[0.14em] sm:text-[0.62rem] sm:tracking-[0.18em]">
                                 {bolen.name} · isi {bolenTen.pcs_per_box}
                             </span>
-                            <span className="font-display mt-0.5 block text-2xl font-semibold leading-none">
+                            <span className="font-display mt-0.5 block whitespace-nowrap text-xl font-semibold leading-none sm:text-2xl">
                                 {formatRupiah(bolenTen.price)}
                             </span>
                         </Link>

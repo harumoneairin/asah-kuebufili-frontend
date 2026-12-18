@@ -119,10 +119,13 @@ export default function ListCartPopup({
                                                 </button>
                                             </div>
                                             <p className="text-xs text-ink/50">
-                                                {item.flavor} · {item.pcs_per_box} pcs/box
+                                                {item.flavor} ·{' '}
+                                                <span className="whitespace-nowrap">
+                                                    {item.pcs_per_box} pcs/box
+                                                </span>
                                             </p>
 
-                                            <div className="mt-2 flex items-center justify-between">
+                                            <div className="mt-2 flex items-center justify-between gap-2">
                                                 <div className="inline-flex items-center rounded-full border border-ink/20">
                                                     <button
                                                         type="button"
@@ -157,7 +160,7 @@ export default function ListCartPopup({
                                                     </button>
                                                 </div>
 
-                                                <span className="text-sm font-bold tabular-nums">
+                                                <span className="whitespace-nowrap text-sm font-bold tabular-nums">
                                                     {formatRupiah(item.price * item.box_count)}
                                                 </span>
                                             </div>
@@ -176,7 +179,7 @@ export default function ListCartPopup({
                                         Total
                                     </span>
                                     <span className="leader" />
-                                    <span className="font-display text-2xl font-semibold tabular-nums">
+                                    <span className="font-display whitespace-nowrap text-xl font-semibold tabular-nums min-[360px]:text-2xl">
                                         {formatRupiah(totalPrice)}
                                     </span>
                                 </div>
@@ -186,7 +189,7 @@ export default function ListCartPopup({
                                 <button
                                     type="button"
                                     onClick={clearCart}
-                                    className="cursor-pointer rounded-full border-[1.5px] border-ink/20 px-4 text-xs font-semibold text-ink/70 transition hover:border-ink"
+                                    className="min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border-[1.5px] border-ink/20 px-3.5 text-xs font-semibold text-ink/70 transition hover:border-ink sm:px-4"
                                 >
                                     Kosongkan
                                 </button>
@@ -196,7 +199,7 @@ export default function ListCartPopup({
                                         onCheckout();
                                         onClose();
                                     }}
-                                    className="btn-primary min-h-11 flex-1 text-sm"
+                                    className="btn-primary min-h-11 flex-1 whitespace-nowrap px-4 text-sm"
                                 >
                                     Lanjut Checkout
                                 </button>

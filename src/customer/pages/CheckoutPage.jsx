@@ -90,7 +90,7 @@ export function CheckoutPage() {
                 </Link>
 
                 <div className="mt-10 grid cursor-default gap-8 lg:grid-cols-12 lg:items-end">
-                    <h1 className="font-display text-5xl font-semibold leading-[0.92] tracking-[-0.045em] sm:text-7xl lg:col-span-8 lg:text-[6.5rem]">
+                    <h1 className="font-display text-4xl font-semibold leading-[0.92] tracking-[-0.045em] sm:text-7xl lg:col-span-8 lg:text-[6.5rem]">
                         Checkout Pesanan
                     </h1>
                     <p className="max-w-sm text-ink/60 lg:col-span-4 lg:pb-3">
@@ -140,7 +140,7 @@ export function CheckoutPage() {
                         <form
                             onSubmit={handleSubmit}
                             noValidate
-                            className="animate-rise space-y-8 lg:col-span-7"
+                            className="animate-rise min-w-0 space-y-8 lg:col-span-7"
                         >
                             <div>
                                 <label
@@ -247,10 +247,10 @@ export function CheckoutPage() {
                         </form>
 
                         {/* ---------- Ringkasan Nota ---------- */}
-                        <aside className="lg:col-span-5">
+                        <aside className="min-w-0 lg:col-span-5">
                             <div className="drop-shadow-[0_22px_30px_rgb(32_29_24/0.14)] lg:sticky lg:top-28">
                                 <div className="receipt-edge cursor-default bg-white text-ink">
-                                    <div className="px-6 pb-4 pt-6">
+                                    <div className="px-4 pb-4 pt-6 sm:px-6">
                                         <p className="font-display-wonky text-2xl font-semibold leading-none">
                                             Ringkasan Nota
                                         </p>
@@ -259,9 +259,9 @@ export function CheckoutPage() {
                                         </p>
                                     </div>
 
-                                    <div className="mx-6 border-t-2 border-dashed border-ink/20" />
+                                    <div className="mx-4 border-t-2 border-dashed border-ink/20 sm:mx-6" />
 
-                                    <ul className="divide-y divide-dashed divide-ink/15 px-6">
+                                    <ul className="divide-y divide-dashed divide-ink/15 px-4 sm:px-6">
                                         {cart.map((item) => (
                                             <li
                                                 key={`${item.product_id}-${item.variant_id}`}
@@ -283,15 +283,20 @@ export function CheckoutPage() {
                                                         {item.product_name}
                                                     </h4>
                                                     <p className="text-xs text-ink/50">
-                                                        {item.flavor} · {item.pcs_per_box} pcs/box (
-                                                        {item.box_count * item.pcs_per_box} pcs)
+                                                        {item.flavor} ·{' '}
+                                                        <span className="whitespace-nowrap">
+                                                            {item.pcs_per_box} pcs/box
+                                                        </span>{' '}
+                                                        <span className="whitespace-nowrap">
+                                                            ({item.box_count * item.pcs_per_box} pcs)
+                                                        </span>
                                                     </p>
-                                                    <div className="mt-1.5 flex items-baseline justify-between text-sm">
-                                                        <span className="tabular-nums text-ink/55">
+                                                    <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-xs sm:text-sm">
+                                                        <span className="whitespace-nowrap tabular-nums text-ink/55">
                                                             {item.box_count} ×{' '}
                                                             {formatRupiah(item.price)}
                                                         </span>
-                                                        <span className="font-bold tabular-nums">
+                                                        <span className="whitespace-nowrap text-sm font-bold tabular-nums">
                                                             {formatRupiah(
                                                                 item.price * item.box_count,
                                                             )}
@@ -302,14 +307,14 @@ export function CheckoutPage() {
                                         ))}
                                     </ul>
 
-                                    <div className="px-6 pb-7">
+                                    <div className="px-4 pb-7 sm:px-6">
                                         <div className="border-t-2 border-dashed border-ink/20 pt-4">
                                             <div className="flex items-baseline gap-2">
                                                 <span className="text-xs font-bold uppercase tracking-[0.16em] text-ink/55">
                                                     Total
                                                 </span>
                                                 <span className="leader" />
-                                                <span className="font-display text-2xl font-semibold tabular-nums">
+                                                <span className="font-display whitespace-nowrap text-xl font-semibold tabular-nums min-[360px]:text-2xl">
                                                     {formatRupiah(totalPrice)}
                                                 </span>
                                             </div>

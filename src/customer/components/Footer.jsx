@@ -18,9 +18,9 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="group flex flex-col gap-4 border-b-[1.5px] border-ink pb-12 sm:flex-row sm:items-end sm:justify-between"
                 >
-                    <span className="font-display max-w-3xl text-4xl font-semibold leading-[1] tracking-[-0.035em] sm:text-6xl">
+                    <span className="font-display max-w-3xl text-3xl font-semibold leading-[1.05] tracking-[-0.035em] min-[380px]:text-4xl sm:text-6xl sm:leading-[1]">
                         Mau pesan banyak untuk acara?{' '}
-                        <span className="font-display-wonky font-medium underline decoration-[3px] underline-offset-[10px] group-hover:decoration-cream">
+                        <span className="font-display-wonky whitespace-nowrap font-medium underline decoration-[3px] underline-offset-[8px] group-hover:decoration-cream sm:underline-offset-[10px]">
                             Chat Bu Fili.
                         </span>
                     </span>
@@ -29,18 +29,18 @@ export function Footer() {
                     </span>
                 </a>
 
-                <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12">
-                    <div className="flex items-start gap-5 sm:col-span-2 lg:col-span-6">
-                        <span className="grid h-24 w-24 shrink-0 place-items-center rounded-full bg-cream">
+                <div className="grid gap-10 py-12 sm:grid-cols-2 sm:gap-12 sm:py-14 lg:grid-cols-12">
+                    <div className="flex items-start gap-4 sm:col-span-2 sm:gap-5 lg:col-span-6">
+                        <span className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-cream sm:h-24 sm:w-24">
                             <img
                                 src={logoUrl}
                                 alt="Logo Kue Bu Fili"
                                 className="h-[88%] w-[88%] object-contain"
                             />
                         </span>
-                        <div className='cursor-default'>
-                            <p className="font-display-wonky text-3xl font-semibold">Kue Bu Fili</p>
-                            <p className="mt-3 max-w-[300px] leading-7 text-ink/70">
+                        <div className="min-w-0 cursor-default">
+                            <p className="font-display-wonky text-2xl font-semibold sm:text-3xl">Kue Bu Fili</p>
+                            <p className="mt-2.5 max-w-[300px] text-sm leading-6 text-ink/70 sm:mt-3 sm:text-base sm:leading-7">
                                 Kue bolen, roti boy, roti cokelat, donat, cake bolu, dan aneka kue
                                 rumahan Surabaya.
                             </p>

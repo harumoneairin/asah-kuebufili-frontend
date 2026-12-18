@@ -71,25 +71,25 @@ export default function CartPopup({
                 aria-labelledby="cart-popup-title"
             >
                 {/* Kepala: foto + judul */}
-                <div className="grid grid-cols-[7.5rem_1fr] border-b-[1.5px] border-ink sm:grid-cols-[9rem_1fr]">
+                <div className="grid grid-cols-[6.25rem_1fr] border-b-[1.5px] border-ink min-[380px]:grid-cols-[7.5rem_1fr] sm:grid-cols-[9rem_1fr]">
                     {product.image_url ? (
                         <img
                             src={product.image_url}
                             alt=""
-                            className="h-full min-h-[8rem] w-full bg-sand object-cover"
+                            className="h-full min-h-[7.5rem] w-full bg-sand object-cover sm:min-h-[8rem]"
                         />
                     ) : (
-                        <span className="grid h-full min-h-[8rem] w-full place-items-center border-r-[1.5px] border-ink bg-sand text-ink/30">
+                        <span className="grid h-full min-h-[7.5rem] w-full place-items-center border-r-[1.5px] border-ink bg-sand text-ink/30 sm:min-h-[8rem]">
                             <UtensilsCrossed className="h-8 w-8" />
                         </span>
                     )}
-                    <div className="relative p-5 pr-12">
-                        <p className="cursor-default text-[0.65rem] font-bold uppercase tracking-[0.2em] text-ink/45">
+                    <div className="relative min-w-0 p-4 pr-11 sm:p-5 sm:pr-12">
+                        <p className="cursor-default text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink/45 sm:text-[0.65rem] sm:tracking-[0.2em]">
                             Pilih varian & jumlah
                         </p>
                         <h3
                             id="cart-popup-title"
-                            className="font-display mt-2 cursor-default text-3xl font-semibold leading-none tracking-[-0.03em]"
+                            className="font-display mt-1.5 cursor-default text-2xl font-semibold leading-tight tracking-[-0.03em] sm:mt-2 sm:text-3xl sm:leading-none"
                         >
                             {product.name}
                         </h3>
@@ -101,7 +101,7 @@ export default function CartPopup({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="absolute right-3 top-3 grid h-9 w-9 cursor-pointer place-items-center rounded-full transition-colors hover:bg-ink/5"
+                            className="absolute right-2 top-2 grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-colors hover:bg-ink/5"
                             aria-label="Tutup pilihan varian"
                         >
                             <X className="h-5 w-5" />
@@ -165,7 +165,7 @@ export default function CartPopup({
                                                 pcs
                                             </span>
                                         </span>
-                                        <span className="mt-1.5 block text-xs font-medium text-ink/65">
+                                        <span className="mt-1.5 block whitespace-nowrap text-xs font-medium text-ink/65">
                                             {formatRupiah(v.price)} / box
                                         </span>
                                     </button>
@@ -212,15 +212,22 @@ export default function CartPopup({
                     </div>
                 </div>
 
-                <div className="flex items-center gap-4 border-t-[1.5px] border-ink bg-white p-4 sm:px-6">
-                    <div className="min-w-0 flex-1">
-                        <span className="block cursor-default text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
-                            Subtotal
-                        </span>
-                        <span className="font-display block text-2xl font-semibold leading-tight tabular-nums">
+                <div className="flex flex-col gap-3 border-t-[1.5px] border-ink bg-white p-4 min-[440px]:flex-row min-[440px]:items-center min-[440px]:gap-4 sm:px-6">
+                    <div className="flex items-baseline justify-between gap-3 min-[440px]:block min-[440px]:min-w-0 min-[440px]:flex-1">
+                        <div>
+                            <span className="block cursor-default text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink/45">
+                                Subtotal
+                            </span>
+                            <span className="mt-0.5 block cursor-default whitespace-nowrap text-[11px] text-ink/45 min-[440px]:hidden">
+                                <strong>
+                                    {boxes} box × {formatRupiah(pricePerBox)}
+                                </strong>
+                            </span>
+                        </div>
+                        <span className="font-display block whitespace-nowrap text-2xl font-semibold leading-tight tabular-nums">
                             {formatRupiah(totalPrice)}
                         </span>
-                        <span className="block cursor-default text-[11px] text-ink/45">
+                        <span className="hidden cursor-default whitespace-nowrap text-[11px] text-ink/45 min-[440px]:block">
                             <strong>
                                 {boxes} box × {formatRupiah(pricePerBox)}
                             </strong>
@@ -233,7 +240,7 @@ export default function CartPopup({
                         type="button"
                         onClick={handleConfirm}
                         disabled={!variant.id}
-                        className="btn-primary disabled:opacity-50"
+                        className="btn-primary w-full whitespace-nowrap disabled:opacity-50 min-[440px]:w-auto"
                     >
                         Tambah ke keranjang
                     </button>
