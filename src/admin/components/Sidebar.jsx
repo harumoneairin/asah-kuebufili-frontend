@@ -6,7 +6,7 @@ const NAV_ITEMS = [
   { to: '/admin', label: 'Dashboard', icon: Home, end: true },
   { to: '/admin/orders', label: 'Pesanan', icon: Inbox },
   { to: '/admin/products', label: 'Produk', icon: Package },
-  { to: '/admin/store-settings', label: 'Pengaturan Toko', icon: SlidersHorizontal },
+  { to: '/admin/store-settings', label: 'Pengaturan Toko & Akun', icon: SlidersHorizontal },
 ]
 
 // compact = versi dropdown untuk HP (header kecil, tanpa latar sendiri)
@@ -57,7 +57,7 @@ export default function Sidebar({ onNavigate, compact = false }) {
               }`
             }
           >
-            <Icon className={compact ? 'h-[1.125rem] w-[1.125rem]' : 'h-5 w-5'} />
+            <Icon className={compact ? 'h-[1.125rem] w-[1.125rem] shrink-0' : 'h-5 w-5 shrink-0'} />
             {label}
           </NavLink>
         ))}

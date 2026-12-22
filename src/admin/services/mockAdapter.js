@@ -266,6 +266,50 @@ function handle(config) {
     return { status: 200, body: ok({ token: 'mock-token', expires_in: 86400 }, 'Login berhasil') }
   }
 
+  if (url.endsWith('/auth/change-password') && method === 'post') {
+    if (!body?.current_password || !body?.new_password || body.new_password.length < 8) {
+      return fail(400, 'VALIDATION_ERROR', 'Data ganti kata sandi tidak valid')
+    }
+    if (body.current_password === body.new_password) {
+      return fail(400, 'VALIDATION_ERROR', 'Kata sandi baru tidak boleh sama dengan kata sandi saat ini')
+    }
+    return { status: 200, body: ok({ password_changed_at: new Date().toISOString() }, 'Kata sandi berhasil diperbarui') }
+  }
+
+  if (url.endsWith('/auth/recovery-codes/status') && method === 'get') {
+    return { status: 200, body: ok({ remaining_codes: state.mock_remaining_codes ?? 8, total_codes: 8 }) }
+  }
+
+  if (url.endsWith('/auth/recovery-codes/generate') && method === 'post') {
+    if (!body?.current_password) return fail(400, 'VALIDATION_ERROR', 'Data permintaan recovery codes tidak valid')
+    const codes = ['K7M9-P4W2', '8H3N-Q6R5', 'T4X7-B9C3', 'M2V8-D5J6', 'R9K4-W3F7', 'Y6N2-H8P5', 'C5Q7-Z4M9', 'G3J8-V6T2']
+    state.mock_remaining_codes = 8
+    const emailSent = Boolean(body?.email)
+    return {
+      status: 200,
+      body: ok(
+        { recovery_codes: codes, total_codes: 8, email_sent: emailSent },
+        emailSent
+          ? 'Recovery codes berhasil dibuat dan dikirim ke email'
+          : 'Recovery codes berhasil dibuat. Simpan kode ini karena hanya ditampilkan satu kali',
+      ),
+    }
+  }
+
+  if (url.endsWith('/auth/reset-password') && method === 'post') {
+    if (!body?.username || !body?.recovery_code || !body?.new_password || body.new_password.length < 8) {
+      return fail(400, 'VALIDATION_ERROR', 'Data reset kata sandi tidak valid')
+    }
+    state.mock_remaining_codes = Math.max(0, (state.mock_remaining_codes ?? 8) - 1)
+    return {
+      status: 200,
+      body: ok(
+        { remaining_codes: state.mock_remaining_codes, total_codes: 8 },
+        'Kata sandi berhasil direset. Silakan login dengan kata sandi baru',
+      ),
+    }
+  }
+
   if (url.endsWith('/store/settings') && method === 'get') {
     return { status: 200, body: ok(structuredClone(state)) }
   }

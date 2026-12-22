@@ -1,6 +1,7 @@
 import { Download, Info, Loader2, QrCode } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PageHeader from '../components/PageHeader';
+import AccountSecuritySection from '../components/AccountSecuritySection';
 import Card from '../ui/Card';
 import ConfirmDialog from '../ui/ConfirmDialog';
 import { Field, TextArea, TextInput } from '../ui/Field';
@@ -172,7 +173,7 @@ export default function StoreSettings() {
     }
   }
 
-  const header = <PageHeader title="Pengaturan Toko" subtitle="Kelola informasi dan pengaturan toko Anda" />
+  const header = <PageHeader title="Pengaturan Toko & Akun" subtitle="Kelola informasi operasional toko dan keamanan akun admin" />
 
   if (loading) {
     return (
@@ -212,7 +213,12 @@ export default function StoreSettings() {
     <>
       {header}
 
-      <form onSubmit={handleSave} noValidate className="flex flex-col gap-4 lg:gap-5">
+      <section aria-labelledby="store-section-heading">
+        <h2 id="store-section-heading" className="mb-3 text-xl font-bold sm:mb-4 sm:text-2xl">
+          Pengaturan Toko
+        </h2>
+
+        <form onSubmit={handleSave} noValidate className="flex flex-col gap-4 lg:gap-5">
         {/* Status toko */}
         <Card>
           <div className="mb-3 flex items-center justify-between sm:mb-4">
@@ -359,7 +365,10 @@ export default function StoreSettings() {
             {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
           </button>
         </div>
-      </form>
+        </form>
+      </section>
+
+      <AccountSecuritySection onToast={setToast} />
 
       <ConfirmDialog
         open={pendingOpen !== null}

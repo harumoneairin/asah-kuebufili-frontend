@@ -19,13 +19,19 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-// 401 (token salah/kedaluwarsa) -> kembali ke halaman login.
-// Login yang salah juga 401, jadi biarkan halaman login menangani sendiri.
+// 401 karena token tidak valid/kedaluwarsa -> kembali ke halaman login.
+// Abaikan redirect otomatis untuk endpoint auth publik dan salah input current_password.
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const isLogin = error.config?.url?.includes('/auth/login')
-    if (error.response?.status === 401 && !isLogin) {
+    const url = error.config?.url || ''
+    const message = error.response?.data?.error?.message || ''
+    const isPublicAuth = url.includes('/auth/login') || url.includes('/auth/reset-password')
+    const isCurrentPasswordMismatch =
+      (url.includes('/auth/change-password') || url.includes('/auth/recovery-codes/generate')) &&
+      message === 'Kata sandi saat ini salah'
+
+    if (error.response?.status === 401 && !isPublicAuth && !isCurrentPasswordMismatch) {
       clearToken()
       window.location.assign('/admin/login')
     }
